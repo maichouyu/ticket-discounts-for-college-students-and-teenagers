@@ -725,6 +725,42 @@
   let fetchCompleted = false;
   let failedFiles = [];
 
+  // 2026/12/29 改點時刻表自動切換設定（以臺灣時間 UTC+8 為準）
+  const TIMETABLE_SWITCH_DATE = '2026-12-29';
+  const TIMETABLE_BEFORE_FILE = 'discounted_timetable.json';
+  const TIMETABLE_AFTER_FILE = 'discounted_timetable_20261229.json';
+  let activeTimetableInfo = { file: TIMETABLE_BEFORE_FILE, isNew: false, forced: false };
+
+  function getTaipeiDateString() {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Taipei',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    }).formatToParts(new Date());
+    const y = (parts.find(p => p.type === 'year') || {}).value || '1970';
+    const m = (parts.find(p => p.type === 'month') || {}).value || '01';
+    const d = (parts.find(p => p.type === 'day') || {}).value || '01';
+    return `${y}-${m}-${d}`;
+  }
+
+  function resolveTimetableFile() {
+    const params = new URLSearchParams(window.location.search);
+    const mode = (params.get('timetable') || '').toLowerCase();
+    if (mode === 'new' || mode === '20261229') {
+      return { file: TIMETABLE_AFTER_FILE, isNew: true, forced: true };
+    }
+    if (mode === 'old') {
+      return { file: TIMETABLE_BEFORE_FILE, isNew: false, forced: true };
+    }
+    const isNew = getTaipeiDateString() >= TIMETABLE_SWITCH_DATE;
+    return {
+      file: isNew ? TIMETABLE_AFTER_FILE : TIMETABLE_BEFORE_FILE,
+      isNew,
+      forced: false
+    };
+  }
+
   let mergedTrains = [];
   let railGraph = new Map();
   let stationZones = { northOfZhunan: new Set(), southOfChanghua: new Set(), mountain: new Set(), coast: new Set() };
@@ -1010,7 +1046,8 @@
       statusPill.classList.remove('is-stale');
       statusPill.classList.add('is-ok');
       statusPill.removeAttribute('title');
-      statusText.textContent = `資料已就緒 (${mergedTrains.length} 班)`;
+      const verTag = activeTimetableInfo.isNew ? '・12/29改點版' : '';
+      statusText.textContent = `資料已就緒 (${mergedTrains.length} 班${verTag})`;
     } else if (!fetchCompleted) {
       statusPill.classList.remove('is-ok');
       statusPill.classList.add('is-stale');
@@ -1162,15 +1199,16 @@
   }
 
   async function tryAutoFetch() {
+    activeTimetableInfo = resolveTimetableFile();
     const files = [
       '大學生優惠車次表.json',
       'mile.json',
-      'discounted_timetable.json'
+      activeTimetableInfo.file
     ];
     failedFiles = [];
     await Promise.all(files.map(async name => {
       try {
-        const res = await fetch('./' + encodeURIComponent(name));
+        const res = await fetch('./' + encodeURIComponent(name), { cache: 'no-cache' });
         if (!res.ok) {
           failedFiles.push(name);
           return;
