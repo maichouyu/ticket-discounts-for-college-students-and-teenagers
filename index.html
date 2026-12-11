@@ -987,9 +987,11 @@
   function calcFullFare(km, trainType) {
     const d = Math.max(10, km);
     const isChukuang = String(trainType || '').includes('莒光');
+    // 臺鐵 114/6/23 生效之分段遞遠遞減運價率
+    // 0-50 / 50.1-100(88折) / 100.1-200(83折) / 200.1-300(70折) / 300.1+(65折)
     const rates = isChukuang
-      ? [2.61, 2.31, 2.12, 1.93, 1.73]
-      : [3.39, 3.00, 2.75, 2.50, 2.25];
+      ? [2.61, 2.30, 2.17, 1.83, 1.70]
+      : [3.39, 2.98, 2.81, 2.37, 2.20];
     const tiers = [50, 50, 100, 100, Infinity];
     let rem = d, total = 0;
     for (let i = 0; i < tiers.length && rem > 0; i++) {
@@ -1492,12 +1494,25 @@
       if (trainQuery && !tr.train_no.includes(trainQuery)) continue;
       if (selectedTypes.size > 0 && !selectedTypes.has(tr.train_type)) continue;
 
+      const isDmu = isDmuTrain(tr.train_type);
       let activeDiscount = null;
+      let hasDmu97 = false;
+
       if (selectedDay === '全部') {
-        const vals = Object.values(tr.discounts).filter(Boolean);
-        if (vals.length === 0) continue;
-        if (selectedDiscount !== 'ALL' && !vals.includes(selectedDiscount)) continue;
-        activeDiscount = vals.sort((a, b) => discountRank(a) - discountRank(b))[0];
+        const candidates = [];
+        WEEKDAYS.forEach((d, idx) => {
+          const disc = tr.discounts[d];
+          if (!disc) return;
+          if (selectedDiscount !== 'ALL' && disc !== selectedDiscount) return;
+          const tdxKey = TDX_DAY_KEYS[idx];
+          if (tr.service_day && tdxKey in tr.service_day && !tr.service_day[tdxKey]) return;
+          const dmu97 = isDmu && MON_TO_THU.includes(d);
+          candidates.push({ disc, dmu97, effMult: (dmu97 ? 0.97 : 1) * discountRank(disc) });
+        });
+        if (candidates.length === 0) continue;
+        candidates.sort((a, b) => a.effMult - b.effMult);
+        activeDiscount = candidates[0].disc;
+        hasDmu97 = candidates[0].dmu97;
       } else {
         activeDiscount = tr.discounts[selectedDay] || null;
         if (!activeDiscount) continue;
@@ -1505,6 +1520,8 @@
         const dayIdx = WEEKDAYS.indexOf(selectedDay);
         const tdxKey = TDX_DAY_KEYS[dayIdx];
         if (tr.service_day && tdxKey in tr.service_day && !tr.service_day[tdxKey]) continue;
+        // 僅週一～週四柴自強享 97 折；週五～週日不乘 0.97
+        hasDmu97 = isDmu && MON_TO_THU.includes(selectedDay);
       }
 
       let fromIdx = -1, toIdx = -1;
@@ -1527,28 +1544,16 @@
         arrTime = sTo.arrival || sTo.departure || '';
       }
 
-      const isDmu = isDmuTrain(tr.train_type);
-      let hasDmu97 = false;
-      if (isDmu) {
-        if (MON_TO_THU.includes(selectedDay)) {
-          hasDmu97 = true;
-        } else if (selectedDay === '全部') {
-          hasDmu97 = MON_TO_THU.some((d, idx) => {
-            if (tr.discounts[d] !== activeDiscount) return false;
-            const tdxKey = TDX_DAY_KEYS[idx];
-            return !(tr.service_day && tdxKey in tr.service_day && !tr.service_day[tdxKey]);
-          });
-        }
-      }
-
       let fareInfo = null;
       if (hasPair && mileData) {
         const kmRes = computeBillableKm(fromVal, toVal, tr);
         if (kmRes && kmRes.km > 0) {
           const fullFare = calcFullFare(kmRes.km, tr.train_type);
-          const baseFare = hasDmu97 ? Math.round(fullFare * 0.97) : fullFare;
           const eligible = kmRes.km >= 50;
           const mult = discountRank(activeDiscount);
+          // 週一～四柴自強：原價 × 0.97，滿 50km 再乘專屬折數
+          // 非週一～四：僅乘專屬折數
+          const baseFare = hasDmu97 ? Math.round(fullFare * 0.97) : fullFare;
           const studentFare = eligible ? Math.round(baseFare * mult) : baseFare;
           const metaNotes = [];
           if (kmRes.ruleNote) metaNotes.push(kmRes.ruleNote);
