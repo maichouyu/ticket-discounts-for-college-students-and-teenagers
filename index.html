@@ -904,7 +904,10 @@
       }
     });
 
-    const northLines = ['宜蘭線', '北迴線', '蘇澳新-蘇澳', '平溪線', '內灣線', '六家線', '深澳線'];
+    if (railGraph.has('竹南')) stationZones.northOfZhunan.add('竹南');
+    if (railGraph.has('彰化')) stationZones.southOfChanghua.add('彰化');
+
+    const northLines = ['宜蘭線', '北迴線', '臺東線', '蘇澳新-蘇澳', '平溪線', '內灣線', '六家線', '深澳線'];
     const southLines = ['屏東線', '南迴線', '集集線', '沙崙線'];
     mileJson.lines.forEach(ln => {
       if (northLines.includes(ln.line)) ln.stations.forEach(s => stationZones.northOfZhunan.add(normStation(s.station)));
@@ -942,6 +945,30 @@
       (stationZones.northOfZhunan.has(f) && stationZones.southOfChanghua.has(t)) ||
       (stationZones.southOfChanghua.has(f) && stationZones.northOfZhunan.has(t));
 
+    // 從彰化（含）以南到竹南（含）以北，或倒過來，一律以山線里程計價
+    if (crossMain) {
+      const mountainKm = shortestPathKm(f, t, new Set(['coast', 'chengzhui']));
+      if (mountainKm != null) {
+        let viaCoast = Number(train && train.line) === 2;
+        if (!viaCoast && train && Array.isArray(train.stops) && train.stops.length >= 2) {
+          const idx1 = train.stops.findIndex(s => normStation(s.station) === f);
+          const idx2 = train.stops.findIndex(s => normStation(s.station) === t);
+          if (idx1 !== -1 && idx2 !== -1 && idx1 < idx2) {
+            for (let i = idx1; i <= idx2; i++) {
+              if (stationZones.coast.has(normStation(train.stops[i].station))) {
+                viaCoast = true;
+                break;
+              }
+            }
+          }
+        }
+        return {
+          km: mountainKm,
+          ruleNote: viaCoast ? '海線班次按山線里程計費' : '按山線里程計費'
+        };
+      }
+    }
+
     if (train && train.stops && train.stops.length >= 2) {
       const idx1 = train.stops.findIndex(s => normStation(s.station) === f);
       const idx2 = train.stops.findIndex(s => normStation(s.station) === t);
@@ -949,8 +976,8 @@
         let sum = 0;
         let ok = true;
         const block = new Set();
-        if (train.line === 1) block.add('coast');
-        else if (train.line === 2) block.add('mountain');
+        if (Number(train.line) === 1) block.add('coast');
+        else if (Number(train.line) === 2) block.add('mountain');
 
         for (let i = idx1; i < idx2; i++) {
           const a = normStation(train.stops[i].station);
@@ -962,10 +989,6 @@
         }
         if (ok) {
           let km = Math.round(sum * 10) / 10;
-          if (crossMain && train.line === 2) {
-            km = Math.round((km - 4.7) * 10) / 10;
-            return { km, ruleNote: '海線班次按山線里程計費' };
-          }
           const oneIsBranch =
             (stationZones.mountain.has(f) || stationZones.coast.has(f)) !==
             (stationZones.mountain.has(t) || stationZones.coast.has(t));
@@ -978,10 +1001,8 @@
       }
     }
 
-    const km = crossMain
-      ? shortestPathKm(f, t, new Set(['coast', 'chengzhui']))
-      : shortestPathKm(f, t);
-    return km == null ? null : { km, ruleNote: crossMain ? '按山線里程計費' : '' };
+    const km = shortestPathKm(f, t);
+    return km == null ? null : { km, ruleNote: '' };
   }
 
   function calcFullFare(km, trainType) {
