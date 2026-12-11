@@ -702,6 +702,7 @@
     <footer>
       <div>• 票價依據臺鐵 114/6/23 新費率（起碼 10 公里、分段遞遠遞減）試算，實際票價與座位仍以臺鐵官方訂票系統為準。</div>
       <div>• 依臺鐵大學生優惠規定，乘車區間須滿 50 公里以上方享 5／7／8 折優惠；彰化以南往返竹南以北按山線里程計費。</div>
+      <div>• 週一～四（例假日除外）柴自強全票皆享 97 折優惠，符合大學生優惠者於 97 折票價基礎上再疊加 5／7／8 折。</div>
     </footer>
   </div>
 
@@ -715,6 +716,7 @@
 <script>
   // ================= 全域狀態 =================
   const WEEKDAYS = ['週一', '週二', '週三', '週四', '週五', '週六', '週日'];
+  const MON_TO_THU = ['週一', '週二', '週三', '週四'];
   const TDX_DAY_KEYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
   let discountData = null;
@@ -764,6 +766,10 @@
     if (s === '3000') return '新自強3000';
     if (s === '柴聯') return '柴自強';
     return s;
+  }
+  function isDmuTrain(typeStr) {
+    const s = String(typeStr || '');
+    return s.includes('柴自強') || s.includes('柴聯');
   }
   function getTrainTypeColor(typeStr) {
     if (!typeStr) return '#ff6f00';
@@ -1521,32 +1527,52 @@
         arrTime = sTo.arrival || sTo.departure || '';
       }
 
+      const isDmu = isDmuTrain(tr.train_type);
+      let hasDmu97 = false;
+      if (isDmu) {
+        if (MON_TO_THU.includes(selectedDay)) {
+          hasDmu97 = true;
+        } else if (selectedDay === '全部') {
+          hasDmu97 = MON_TO_THU.some((d, idx) => {
+            if (tr.discounts[d] !== activeDiscount) return false;
+            const tdxKey = TDX_DAY_KEYS[idx];
+            return !(tr.service_day && tdxKey in tr.service_day && !tr.service_day[tdxKey]);
+          });
+        }
+      }
+
       let fareInfo = null;
       if (hasPair && mileData) {
         const kmRes = computeBillableKm(fromVal, toVal, tr);
         if (kmRes && kmRes.km > 0) {
           const fullFare = calcFullFare(kmRes.km, tr.train_type);
+          const baseFare = hasDmu97 ? Math.round(fullFare * 0.97) : fullFare;
           const eligible = kmRes.km >= 50;
           const mult = discountRank(activeDiscount);
-          const studentFare = eligible ? Math.round(fullFare * mult) : fullFare;
+          const studentFare = eligible ? Math.round(baseFare * mult) : baseFare;
+          const metaNotes = [];
+          if (kmRes.ruleNote) metaNotes.push(kmRes.ruleNote);
+          if (hasDmu97) metaNotes.push('含柴自強週一～四97折');
           fareInfo = {
             km: kmRes.km,
-            ruleNote: kmRes.ruleNote,
+            ruleNote: metaNotes.join('・'),
             fullFare,
+            baseFare,
             studentFare,
             saved: fullFare - studentFare,
-            eligible
+            eligible,
+            hasDmu97
           };
         }
       }
 
-      results.push({ tr, activeDiscount, fromIdx, toIdx, depTime, arrTime, fareInfo });
+      results.push({ tr, activeDiscount, hasDmu97, fromIdx, toIdx, depTime, arrTime, fareInfo });
     }
 
     results.sort((a, b) => {
       if (currentSort === 'price') {
-        const pa = a.fareInfo ? a.fareInfo.studentFare : (discountRank(a.activeDiscount) * 10000);
-        const pb = b.fareInfo ? b.fareInfo.studentFare : (discountRank(b.activeDiscount) * 10000);
+        const pa = a.fareInfo ? a.fareInfo.studentFare : (discountRank(a.activeDiscount) * (a.hasDmu97 ? 0.97 : 1) * 10000);
+        const pb = b.fareInfo ? b.fareInfo.studentFare : (discountRank(b.activeDiscount) * (b.hasDmu97 ? 0.97 : 1) * 10000);
         if (pa !== pb) return pa - pb;
       }
       if (currentSort === 'train_no') {
@@ -1588,11 +1614,13 @@
           <div class="fare-main">
             <div>
               <span class="fare-discounted mono">$${fareInfo.studentFare}</span>
-              ${fareInfo.eligible ? `<span class="fare-original mono">$${fareInfo.fullFare}</span>` : ''}
+              ${fareInfo.saved > 0 ? `<span class="fare-original mono">$${fareInfo.fullFare}</span>` : ''}
             </div>
             ${fareInfo.eligible
               ? `<span class="fare-save">省 $${fareInfo.saved}</span>`
-              : `<span class="fare-meta">未滿 50km 無折扣</span>`}
+              : (fareInfo.hasDmu97
+                ? `<span class="fare-meta">未滿 50km 享柴自強 97 折</span>`
+                : `<span class="fare-meta">未滿 50km 無折扣</span>`)}
           </div>
           <div class="fare-meta">營業里程 ${fareInfo.km.toFixed(1)} km${fareInfo.ruleNote ? '・' + esc(fareInfo.ruleNote) : ''}</div>
         </div>
