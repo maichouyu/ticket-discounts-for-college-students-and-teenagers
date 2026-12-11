@@ -945,7 +945,7 @@
       (stationZones.northOfZhunan.has(f) && stationZones.southOfChanghua.has(t)) ||
       (stationZones.southOfChanghua.has(f) && stationZones.northOfZhunan.has(t));
 
-    // 從彰化（含）以南到竹南（含）以北，或倒過來，一律以山線里程計價
+    // 南部（彰化含以南）↔ 北部（竹南含以北），起迄皆未落在山海線之間，一律以山線里程計價
     if (crossMain) {
       const mountainKm = shortestPathKm(f, t, new Set(['coast', 'chengzhui']));
       if (mountainKm != null) {
@@ -964,11 +964,12 @@
         }
         return {
           km: mountainKm,
-          ruleNote: viaCoast ? '海線班次按山線里程計費' : '按山線里程計費'
+          ruleNote: viaCoast ? '海線班次按山線里程計費' : ''
         };
       }
     }
 
+    // 起站或迄站落在山海線之間（或同側區間），按該班次實際行駛路線里程計價
     if (train && train.stops && train.stops.length >= 2) {
       const idx1 = train.stops.findIndex(s => normStation(s.station) === f);
       const idx2 = train.stops.findIndex(s => normStation(s.station) === t);
@@ -988,15 +989,7 @@
           sum += seg;
         }
         if (ok) {
-          let km = Math.round(sum * 10) / 10;
-          const oneIsBranch =
-            (stationZones.mountain.has(f) || stationZones.coast.has(f)) !==
-            (stationZones.mountain.has(t) || stationZones.coast.has(t));
-          if (oneIsBranch) {
-            const sp = shortestPathKm(f, t);
-            if (sp != null && sp < km) return { km: sp, ruleNote: '按最短里程計費' };
-          }
-          return { km, ruleNote: '' };
+          return { km: Math.round(sum * 10) / 10, ruleNote: '' };
         }
       }
     }
