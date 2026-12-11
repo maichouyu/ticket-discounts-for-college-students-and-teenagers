@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f7f4ef">
+  <title>臺鐵大專院校學生/青少年優惠車次查詢</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Mono:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    button, input, select, textarea { font-family: inherit; }
+    body {
+      margin: 0; background: var(--bg-color); color: var(--text-color);
+      font-family: var(--font-sans); padding: 16px; display: flex;
+      flex-direction: column; align-items: stretch;
+      overflow-x: hidden;
+    }
+    .time-info, .update-time, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    :root {
+      --font-sans: 'Google Sans', 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --font-mono: 'Noto Sans Mono', ui-monospace, 'SFMono-Regular', 'Roboto Mono', Consolas, 'Noto Sans TC', monospace;
+
+      /* Material Design 3 Expressive — 暖米白淺色表面層級 (Light Only) */
+      --bg-color: #f7f4ef;
+      --card-bg: #ffffff;
+      --text-color: #312e29;
+      --text-main: #181613;
+      --text-muted: #5c564e;
+      --text-hint: #7c756c;
+      --border-color: rgba(60, 45, 25, 0.10);
+      --accent-color: #e67e22;
+      --accent-hover: #d35400;
+      --accent-container: rgba(230, 126, 34, 0.13);
+      --accent-on-container: #8f4100;
+      --input-bg: #f1ede6;
+      --input-border: rgba(60, 45, 25, 0.15);
+      --surface-highest: #e6e0d6;
+
+      /* 資料狀態膠囊 Tokens */
+      --status-ok-bg: rgba(22, 163, 74, 0.11);
+      --status-ok-border: rgba(22, 163, 74, 0.30);
+      --status-ok-text: #15803d;
+      --status-ok-dot: #16a34a;
+      --status-warn-bg: rgba(217, 119, 6, 0.14);
+      --status-warn-border: rgba(217, 119, 6, 0.48);
+      --status-warn-text: #b45309;
+      --status-warn-dot: #d97706;
+
+      /* 折扣色票 Tokens */
+      --disc-5-bg: rgba(220, 38, 38, 0.11);
+      --disc-5-text: #b91c1c;
+      --disc-5-solid: #dc2626;
+      --disc-7-bg: rgba(217, 119, 6, 0.12);
+      --disc-7-text: #b45309;
+      --disc-7-solid: #d97706;
+      --disc-8-bg: rgba(2, 132, 199, 0.12);
+      --disc-8-text: #0369a1;
+      --disc-8-solid: #0284c7;
+
+      /* M3 Expressive 物理曲線（收斂過衝係數，保留微幅彈性） */
+      --spring-bouncy: cubic-bezier(0.34, 1.15, 0.64, 1);
+      --spring-snappy: cubic-bezier(0.2, 0, 0, 1);
+      --spring-smooth: cubic-bezier(0.2, 0.0, 0.0, 1.0);
+      --snap-in: cubic-bezier(0.2, 0.9, 0.3, 1.0);
+    }
+
+    .container { width: 100%; max-width: 1180px; margin: 0 auto; }
+
+    /* Header */
+    header {
+      display: grid; grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-rows: auto auto; column-gap: 16px; row-gap: 6px;
+      align-items: center; background: var(--card-bg);
+      border: 1.5px solid color-mix(in srgb, var(--accent-color) 45%, var(--border-color));
+      border-radius: 26px; padding: 16px 20px; margin-bottom: 18px; width: 100%;
+    }
+    h1 {
+      grid-column: 1; grid-row: 1; margin: 0; font-size: 1.48rem;
+      color: var(--accent-color); font-weight: 900; letter-spacing: -0.02em; line-height: 1.3;
+    }
+    .header-sub { grid-column: 1; grid-row: 2; display: flex; flex-direction: column; gap: 2px; }
+    .date-range { font-size: 0.82rem; color: var(--text-muted); font-weight: 600; line-height: 1.45; }
+    .header-actions {
+      grid-column: 2; grid-row: 1 / 3; justify-self: end; align-self: center;
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    /* 資料狀態與心跳膠囊 */
+    .freshness-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 13px; border-radius: 999px;
+      background: var(--input-bg); border: 1px solid var(--border-color);
+      color: var(--text-muted); font-size: 0.76rem; font-weight: 700; line-height: 1.3;
+      white-space: nowrap;
+      user-select: none; -webkit-user-select: none;
+      transition:
+        background 0.28s var(--spring-smooth),
+        border-color 0.28s var(--spring-smooth),
+        color 0.28s var(--spring-smooth);
+    }
+    .freshness-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: var(--text-hint); }
+    .freshness-pill.is-ok {
+      background: var(--status-ok-bg); border-color: var(--status-ok-border); color: var(--status-ok-text);
+    }
+    .freshness-pill.is-ok .freshness-dot {
+      background: var(--status-ok-dot);
+      animation: freshness-pulse 2.6s ease-out infinite;
+    }
+    .freshness-pill.is-stale {
+      background: var(--status-warn-bg); border-color: var(--status-warn-border); color: var(--status-warn-text);
+    }
+    .freshness-pill.is-stale .freshness-dot {
+      background: var(--status-warn-dot);
+      animation: freshness-pulse-warn 1.8s ease-out infinite;
+    }
+    @keyframes freshness-pulse {
+      0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--status-ok-dot) 50%, transparent); }
+      70% { box-shadow: 0 0 0 6px transparent; }
+      100% { box-shadow: 0 0 0 0 transparent; }
+    }
+    @keyframes freshness-pulse-warn {
+      0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--status-warn-dot) 60%, transparent); }
+      70% { box-shadow: 0 0 0 6px transparent; }
+      100% { box-shadow: 0 0 0 0 transparent; }
+    }
+
+    /* 篩選面板 */
+    .filter-panel {
+      background: var(--card-bg); border: 1px solid var(--border-color);
+      border-radius: 22px; padding: 16px 20px; margin-bottom: 18px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 14px 16px; width: 100%; align-items: flex-end; }
+    .filter-group { display: flex; flex-direction: column; gap: 6px; flex: 1 1 200px; min-width: 0; }
+    .filter-group-route { flex: 2 1 360px; }
+    .filter-group-sort { flex: 1 1 280px; max-width: 340px; }
+    .filter-group-full { flex: 1 0 100%; }
+    .filter-label { font-size: 0.82rem; color: var(--accent-color); font-weight: 800; padding-left: 4px; }
+
+    .route-inputs { display: flex; align-items: center; gap: 8px; width: 100%; }
+    .search-input-wrap { position: relative; flex: 1; min-width: 0; display: flex; align-items: center; }
+    .search-input {
+      width: 100%; background: var(--input-bg); border: 1.5px solid transparent;
+      color: var(--text-main); padding: 10px 34px 10px 14px; border-radius: 22px;
+      font-size: 0.9rem; font-weight: 600; outline: none;
+      transition: border-color 0.25s ease, background 0.25s ease, border-radius 0.26s var(--spring-smooth);
+    }
+    .search-input:hover { background: var(--surface-highest); }
+    .search-input:focus { background: var(--card-bg); border-color: var(--accent-color); border-radius: 14px; }
+    .search-clear-btn {
+      position: absolute; right: 8px; top: 50%; transform: translateY(-50%) scale(0.8);
+      width: 24px; height: 24px; border-radius: 50%; border: none;
+      background: var(--surface-highest); color: var(--text-muted);
+      font-size: 0.74rem; font-weight: 800; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; visibility: hidden; pointer-events: none;
+      user-select: none; -webkit-user-select: none;
+      touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+      transition: opacity 0.18s ease, transform 0.24s var(--spring-bouncy), background 0.18s ease, color 0.18s ease, visibility 0.18s;
+    }
+    .search-clear-btn.is-visible {
+      opacity: 1; visibility: visible; pointer-events: auto;
+      transform: translateY(-50%) scale(1);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .search-clear-btn:hover { background: var(--accent-color); color: #181613; }
+    }
+    .search-clear-btn:active { transform: translateY(-50%) scale(0.88); }
+
+    .swap-btn {
+      flex-shrink: 0; width: 40px; height: 40px; border-radius: 14px;
+      border: 1.5px solid var(--border-color);
+      background: var(--input-bg); color: var(--accent-color); font-size: 1rem; font-weight: 900;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      user-select: none; -webkit-user-select: none;
+      touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+      transition: transform 0.34s var(--spring-bouncy), background 0.2s, border-color 0.2s, border-radius 0.24s var(--spring-smooth);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .swap-btn:hover { background: var(--surface-highest); border-color: var(--accent-color); }
+    }
+    .swap-btn:active, .swap-btn.is-pressed {
+      transform: scale(0.9) rotate(180deg); border-radius: 20px;
+      transition: transform 0.12s var(--snap-in);
+    }
+
+    /* 排序方式：M3 Expressive 滑動膠囊分段選擇器 */
+    .sort-btn-group {
+      position: relative; display: flex; align-items: center;
+      width: 100%; padding: 4px; border-radius: 999px;
+      background: var(--input-bg); border: 1.5px solid var(--border-color);
+    }
+    .sort-thumb {
+      position: absolute; top: 4px; bottom: 4px; left: 4px;
+      width: calc((100% - 8px) / 3); border-radius: 999px;
+      background: var(--accent-color); pointer-events: none; z-index: 0;
+      transform: translateX(0);
+      transition: transform 0.38s var(--spring-bouncy), background 0.22s ease;
+    }
+    .sort-btn-group[data-active="price"] .sort-thumb { transform: translateX(100%); }
+    .sort-btn-group[data-active="train_no"] .sort-thumb { transform: translateX(200%); }
+    .sort-btn {
+      position: relative; z-index: 1; flex: 1;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: transparent; border: none; border-radius: 999px;
+      color: var(--text-muted); padding: 8px 6px;
+      font-size: 0.8rem; font-weight: 700; cursor: pointer; white-space: nowrap;
+      user-select: none; -webkit-user-select: none;
+      touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+      transition: color 0.22s ease, transform 0.3s var(--spring-bouncy);
+    }
+    .sort-btn.active { color: #181613; font-weight: 800; }
+    @media (hover: hover) and (pointer: fine) {
+      .sort-btn:not(.active):hover { color: var(--text-main); }
+    }
+    .sort-btn:active, .sort-btn.is-pressed {
+      transform: scale(0.95);
+      transition: transform 0.08s var(--snap-in);
+    }
+
+    /* M3 Expressive Filter Chips（含 GPU 合成層與彈性圓角／打勾指示器） */
+    .chip-group { display: flex; flex-wrap: wrap; gap: 7px; width: 100%; }
+    .chip-btn {
+      --chip-color: var(--accent-color);
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--input-bg); border: 1.5px solid var(--border-color);
+      color: var(--text-muted); padding: 7px 13px; border-radius: 12px;
+      font-size: 0.8rem; font-weight: 700; cursor: pointer; white-space: nowrap;
+      user-select: none; -webkit-user-select: none;
+      touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+      transform: translateZ(0); backface-visibility: hidden; will-change: transform, border-radius;
+      transition:
+        gap 0.26s var(--spring-smooth),
+        border-radius 0.28s var(--spring-smooth),
+        background 0.22s ease,
+        color 0.22s ease,
+        border-color 0.22s ease,
+        transform 0.32s var(--spring-bouncy);
+    }
+
+    /* 帶色點與打勾雙態的指示器（用於折扣與車種） */
+    .chip-btn .chip-indicator {
+      position: relative; width: 14px; height: 14px; flex: none;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .chip-btn .chip-dot {
+      position: absolute; width: 9px; height: 9px; border-radius: 50%;
+      background: var(--chip-color);
+      transform: scale(1); opacity: 1;
+      transition: transform 0.24s var(--spring-smooth), opacity 0.18s ease;
+    }
+    .chip-btn .chip-check {
+      position: absolute; width: 14px; height: 14px; flex: none;
+      stroke: currentColor; stroke-width: 2.8;
+      stroke-linecap: round; stroke-linejoin: round; fill: none;
+      transform: scale(0) rotate(-25deg); opacity: 0;
+      transition: transform 0.34s var(--spring-bouncy), opacity 0.18s ease;
+    }
+    .chip-btn.active .chip-dot { transform: scale(0); opacity: 0; }
+    .chip-btn.active .chip-check { transform: scale(1) rotate(0deg); opacity: 1; }
+
+    /* 純文字＋摺疊打勾指示器（用於星期與「全部」按鈕） */
+    .chip-btn.chip-collapsible { gap: 0; }
+    .chip-btn.chip-collapsible.active { gap: 5px; }
+    .chip-btn.chip-collapsible .chip-indicator {
+      width: 0; overflow: hidden;
+      transition: width 0.26s var(--spring-smooth);
+    }
+    .chip-btn.chip-collapsible.active .chip-indicator { width: 14px; }
+
+    @media (hover: hover) and (pointer: fine) {
+      .chip-btn:hover {
+        background: var(--surface-highest);
+        color: var(--text-main);
+        border-color: color-mix(in srgb, var(--chip-color) 42%, transparent);
+      }
+      .chip-btn.active:hover {
+        filter: brightness(1.05);
+      }
+    }
+    .chip-btn:active, .chip-btn.is-pressed {
+      transform: translateZ(0) scale(0.93);
+      border-radius: 8px;
+      transition: transform 0.08s var(--snap-in), border-radius 0.08s var(--snap-in);
+    }
+    .chip-btn.active {
+      background: var(--chip-color); border-color: var(--chip-color);
+      color: #ffffff; font-weight: 800; border-radius: 20px;
+    }
+    .chip-btn.chip-accent.active {
+      background: var(--accent-color); border-color: var(--accent-color);
+      color: #181613; font-weight: 800; border-radius: 20px;
+    }
+
+    /* 摘要資訊條 */
+    .summary-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 8px 14px; margin-bottom: 14px; padding: 0 4px;
+      font-size: 0.84rem; color: var(--text-muted); font-weight: 700;
+    }
+    .summary-highlight { color: var(--accent-color); font-weight: 900; }
+    .fare-note-pill {
+      font-size: 0.75rem; padding: 4px 11px; border-radius: 999px;
+      background: var(--accent-container); color: var(--accent-on-container); font-weight: 700;
+    }
+
+    /* 車次卡片（沿用參考檔左側欄＋左側色條＋右側停靠站網格） */
+    #train-list { width: 100%; display: flex; flex-direction: column; gap: 14px; }
+    .train-card {
+      background: var(--card-bg); border: 1px solid var(--border-color);
+      border-radius: 22px; padding: 18px 20px;
+      display: flex; gap: 20px; align-items: flex-start; width: 100%;
+      content-visibility: auto; contain-intrinsic-size: auto 210px;
+      transition: background 0.3s var(--spring-smooth), border-color 0.3s var(--spring-smooth), transform 0.32s var(--spring-bouncy);
+    }
+
+    .train-info-sidebar {
+      width: 275px; min-width: 275px; flex-shrink: 0;
+      display: flex; flex-direction: column; gap: 8px;
+      padding-right: 18px; border-right: 1px dashed var(--border-color);
+    }
+    .train-head-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .train-no { font-size: 1.85rem; font-weight: 900; line-height: 1.05; letter-spacing: -0.025em; }
+    .discount-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px 11px; border-radius: 999px; font-size: 0.82rem; font-weight: 900;
+    }
+    .discount-pill.d5 { background: var(--disc-5-bg); color: var(--disc-5-text); border: 1px solid color-mix(in srgb, var(--disc-5-solid) 40%, transparent); }
+    .discount-pill.d7 { background: var(--disc-7-bg); color: var(--disc-7-text); border: 1px solid color-mix(in srgb, var(--disc-7-solid) 40%, transparent); }
+    .discount-pill.d8 { background: var(--disc-8-bg); color: var(--disc-8-text); border: 1px solid color-mix(in srgb, var(--disc-8-solid) 40%, transparent); }
+
+    .badge-group { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .train-type-badge, .line-type-badge {
+      display: inline-flex; align-items: center; padding: 3px 10px; font-size: 0.76rem; font-weight: 800; line-height: 1.35;
+    }
+    .train-type-badge { border-radius: 999px; color: #ffffff; }
+    .line-type-badge { border-radius: 8px; background: var(--surface-highest); color: var(--text-main); }
+
+    .train-route { font-size: 1.02rem; font-weight: 800; color: var(--text-main); letter-spacing: -0.01em; }
+    .journey-time-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--input-bg); padding: 9px 12px; border-radius: 14px;
+    }
+    .journey-times { font-size: 1.04rem; font-weight: 900; color: var(--text-main); }
+    .journey-dur { font-size: 0.75rem; color: var(--text-muted); font-weight: 700; }
+
+    /* 票價試算盒 */
+    .fare-box {
+      background: var(--accent-container); border-left: 3px solid var(--accent-color);
+      border-radius: 12px; padding: 8px 11px; display: flex; flex-direction: column; gap: 3px;
+    }
+    .fare-main { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .fare-discounted { font-size: 1.18rem; font-weight: 900; color: var(--accent-color); }
+    .fare-original { font-size: 0.78rem; color: var(--text-muted); text-decoration: line-through; margin-left: 4px; }
+    .fare-save { font-size: 0.74rem; font-weight: 800; color: var(--status-ok-text); background: var(--status-ok-bg); padding: 2px 7px; border-radius: 999px; }
+    .fare-meta { font-size: 0.72rem; color: var(--accent-on-container); font-weight: 600; }
+
+    /* 週一～週日折扣小格 */
+    .week-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 2px; }
+    .week-cell {
+      background: var(--input-bg); border-radius: 8px; padding: 4px 2px;
+      text-align: center; font-size: 0.68rem; font-weight: 700; color: var(--text-hint);
+      border: 1px solid transparent;
+    }
+    .week-cell .wk-d { display: block; font-size: 0.64rem; opacity: 0.85; }
+    .week-cell .wk-v { display: block; font-weight: 900; margin-top: 1px; }
+    .week-cell.d5 { background: var(--disc-5-bg); color: var(--disc-5-text); }
+    .week-cell.d7 { background: var(--disc-7-bg); color: var(--disc-7-text); }
+    .week-cell.d8 { background: var(--disc-8-bg); color: var(--disc-8-text); }
+    .week-cell.is-selected { border-color: var(--accent-color); }
+
+    /* 停靠站網格 */
+    .stops-wrapper { flex: 1; min-width: 0; }
+    .stops-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(162px, 1fr)); gap: 7px; }
+    .stop-item {
+      background: var(--input-bg); border: 1px solid transparent;
+      border-radius: 12px; padding: 7px 11px; font-size: 0.82rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px; white-space: nowrap;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .stop-item:hover { background: var(--surface-highest); border-color: var(--border-color); }
+    }
+    .stop-item.is-endpoint { background: var(--accent-container); border-color: var(--accent-color); }
+    .stop-item.is-endpoint .station-name { color: var(--accent-color); }
+    .stop-item.is-in-range { border-color: color-mix(in srgb, var(--accent-color) 32%, transparent); }
+    .stop-item.is-outside { opacity: 0.48; }
+    .station-name { font-weight: 800; color: var(--text-main); flex-shrink: 0; }
+    .time-info { font-size: 0.73rem; color: var(--accent-color); font-weight: 600; }
+
+    .toggle-btn { display: none; }
+    .status-msg { text-align: center; padding: 42px 16px; color: var(--text-hint); font-size: 0.95rem; font-weight: 600; }
+
+    /* 回頂端按鈕（參照範例檔圓角減速與彈跳進退場） */
+    .back-to-top {
+      position: fixed; z-index: 8500;
+      right: calc(env(safe-area-inset-right, 0px) + 16px);
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
+      width: 48px; height: 48px; border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--accent-container); color: var(--accent-on-container);
+      border: 1.5px solid var(--border-color);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      cursor: pointer; padding: 0;
+      user-select: none; -webkit-user-select: none;
+      touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+      opacity: 0; visibility: hidden; transform: translateY(16px) scale(0.85);
+      transition:
+        opacity 0.24s ease,
+        transform 0.34s var(--spring-bouncy),
+        border-radius 0.26s var(--spring-smooth),
+        visibility 0.24s,
+        color 0.22s,
+        background 0.22s;
+    }
+    .back-to-top.is-visible { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+    @media (hover: hover) and (pointer: fine) {
+      .back-to-top:hover { background: var(--accent-color); color: #181613; border-radius: 24px; transform: translateY(-2px) scale(1.05); }
+    }
+    .back-to-top:active, .back-to-top.is-pressed {
+      transform: scale(0.9); border-radius: 24px;
+      transition: transform 0.08s var(--snap-in), border-radius 0.08s var(--snap-in);
+    }
+    .back-to-top:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+    .back-to-top svg { width: 22px; height: 22px; pointer-events: none; }
+
+    footer {
+      margin-top: 24px; padding: 14px 4px 28px; font-size: 0.76rem;
+      color: var(--text-hint); line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+      body { padding: 12px; }
+      header { border-radius: 22px; padding: 14px; column-gap: 10px; }
+      h1 { font-size: 1.24rem; }
+      .header-sub { grid-column: 1 / -1; grid-row: 2; }
+      .header-actions { grid-column: 1 / -1; grid-row: 3; justify-self: start; margin-top: 2px; }
+      .filter-panel { padding: 14px; border-radius: 20px; }
+      .filter-group-sort { max-width: none; }
+      .train-card { flex-direction: column; gap: 12px; padding: 15px; border-radius: 20px; }
+      .train-info-sidebar {
+        width: 100%; min-width: 0; border-right: none;
+        border-bottom: 1px dashed var(--border-color); padding-right: 0; padding-bottom: 12px;
+      }
+      .toggle-btn {
+        display: flex; width: 100%; background: var(--input-bg); color: var(--text-main);
+        border: none; border-radius: 20px; padding: 10px 14px;
+        font-size: 0.85rem; font-weight: 800; cursor: pointer;
+        user-select: none; -webkit-user-select: none;
+        touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+        justify-content: space-between; align-items: center;
+        transition:
+          background 0.2s ease,
+          border-radius 0.26s var(--spring-smooth),
+          transform 0.32s var(--spring-bouncy);
+      }
+      .toggle-btn:active, .toggle-btn.is-pressed {
+        transform: scale(0.97); border-radius: 12px; background: var(--surface-highest);
+        transition: transform 0.08s var(--snap-in), border-radius 0.08s var(--snap-in);
+      }
+      .toggle-btn.is-open { border-radius: 13px; background: var(--surface-highest); }
+      .toggle-btn .icon {
+        display: inline-block; font-size: 0.75rem; color: var(--accent-color);
+        transition: transform 0.34s var(--spring-bouncy);
+      }
+      .toggle-btn.is-open .icon { transform: rotate(180deg); }
+
+      .stops-wrapper {
+        display: grid; grid-template-rows: 0fr; opacity: 0; pointer-events: none; width: 100%;
+        transition: grid-template-rows 0.34s var(--spring-smooth), opacity 0.24s ease;
+      }
+      .stops-wrapper.active { grid-template-rows: 1fr; opacity: 1; pointer-events: auto; }
+      .stops-grid {
+        overflow: hidden; min-height: 0; grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px; padding-top: 4px;
+        transform: translateY(-6px);
+        transition: transform 0.34s var(--spring-smooth);
+      }
+      .stops-wrapper.active .stops-grid { transform: translateY(0); }
+      .stop-item { padding: 6px 8px; border-radius: 10px; font-size: 0.72rem; gap: 4px; }
+      .time-info { font-size: 0.69rem; }
+    }
+
+    /* 窄螢幕（如 360px 寬度）微調內距、字級與字距，確保 3 字站名＋完整到開時間雙欄不爆版 */
+    @media (max-width: 400px) {
+      .train-card { padding: 14px 12px; }
+      .stops-grid { gap: 5px; }
+      .stop-item { padding: 6px 6px; border-radius: 8px; gap: 2px; }
+      .station-name { font-size: 0.72rem; letter-spacing: -0.02em; }
+      .time-info { font-size: 0.66rem; letter-spacing: -0.04em; }
+    }
+    @media (max-width: 340px) {
+      .station-name { font-size: 0.66rem; }
+      .time-info { font-size: 0.60rem; letter-spacing: -0.05em; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>臺鐵大專院校學生/青少年優惠車次查詢</h1>
+      <div class="header-sub">
+        <div class="date-range">乘車區間50公里以上可適用5/7/8折優惠</div>
+      </div>
+      <div class="header-actions">
+        <div class="freshness-pill is-stale" id="data-status-pill">
+          <span class="freshness-dot" aria-hidden="true"></span>
+          <span id="data-status-text">資料載入中…</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 查詢與篩選面板 -->
+    <section class="filter-panel">
+      <div class="filter-bar">
+        <div class="filter-group filter-group-route">
+          <span class="filter-label">起迄站查詢（按 / 快速輸入）：</span>
+          <div class="route-inputs">
+            <div class="search-input-wrap">
+              <input type="text" id="from-station" class="search-input" list="station-datalist" placeholder="出發站（如：臺北）" oninput="onFilterInput()">
+              <button type="button" id="clear-from" class="search-clear-btn" onclick="clearField('from-station')" aria-label="清除出發站">✕</button>
+            </div>
+            <button type="button" class="swap-btn" onclick="swapStations()" title="起迄站互換" aria-label="起迄站互換">⇄</button>
+            <div class="search-input-wrap">
+              <input type="text" id="to-station" class="search-input" list="station-datalist" placeholder="抵達站（如：高雄）" oninput="onFilterInput()">
+              <button type="button" id="clear-to" class="search-clear-btn" onclick="clearField('to-station')" aria-label="清除抵達站">✕</button>
+            </div>
+          </div>
+          <datalist id="station-datalist"></datalist>
+        </div>
+
+        <div class="filter-group">
+          <label class="filter-label" for="train-search">車次號碼搜尋：</label>
+          <div class="search-input-wrap">
+            <input type="text" id="train-search" class="search-input" placeholder="如：101、406" oninput="onFilterInput()">
+            <button type="button" id="clear-train" class="search-clear-btn" onclick="clearField('train-search')" aria-label="清除車次">✕</button>
+          </div>
+        </div>
+
+        <div class="filter-group filter-group-sort">
+          <span class="filter-label">排序方式：</span>
+          <div class="sort-btn-group" id="sort-btn-group" data-active="time" role="group" aria-label="排序方式">
+            <span class="sort-thumb" aria-hidden="true"></span>
+            <button type="button" class="sort-btn active" data-sort="time" aria-pressed="true" onclick="setSort('time')">發車時間</button>
+            <button type="button" class="sort-btn" data-sort="price" aria-pressed="false" onclick="setSort('price')">優惠價高低</button>
+            <button type="button" class="sort-btn" data-sort="train_no" aria-pressed="false" onclick="setSort('train_no')">車次號碼</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-group filter-group-full">
+        <span class="filter-label">乘車星期：</span>
+        <div class="chip-group" id="weekday-chips" role="group" aria-label="乘車星期"></div>
+      </div>
+
+      <div class="filter-group filter-group-full">
+        <span class="filter-label">折扣篩選：</span>
+        <div class="chip-group" id="discount-chips" role="group" aria-label="折扣篩選"></div>
+      </div>
+
+      <div class="filter-group filter-group-full">
+        <span class="filter-label">車種篩選：</span>
+        <div class="chip-group" id="type-chips" role="group" aria-label="車種篩選"></div>
+      </div>
+    </section>
+
+    <div class="summary-bar" id="summary-bar">
+      <span id="result-count">資料載入中…</span>
+      <span id="route-fare-hint" class="fare-note-pill" style="display:none;"></span>
+    </div>
+
+    <main id="train-list">
+      <div class="status-msg">正在嘗試讀取 JSON 資料…</div>
+    </main>
+
+    <footer>
+      <div>• 票價依據臺鐵 114/6/23 新費率（起碼 10 公里、分段遞遠遞減）試算，實際票價與座位仍以臺鐵官方訂票系統為準。</div>
+      <div>• 依臺鐵大學生優惠規定，乘車區間須滿 50 公里以上方享 5／7／8 折優惠；彰化以南往返竹南以北按山線里程計費。</div>
+    </footer>
+  </div>
+
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="回到頂端" title="回到頂端" onclick="scrollToTop()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="12" y1="19" x2="12" y2="5"></line>
+      <polyline points="5 12 12 5 19 12"></polyline>
+    </svg>
+  </button>
+
+<script>
+  // ================= 全域狀態 =================
+  const WEEKDAYS = ['週一', '週二', '週三', '週四', '週五', '週六', '週日'];
+  const TDX_DAY_KEYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+
+  let discountData = null;
+  let mileData = null;
+  let timetableData = null;
+  let fetchCompleted = false;
+  let failedFiles = [];
+
+  let mergedTrains = [];
+  let railGraph = new Map();
+  let stationZones = { northOfZhunan: new Set(), southOfChanghua: new Set(), mountain: new Set(), coast: new Set() };
+  let allStationNames = [];
+
+  const todayJs = new Date().getDay();
+  const TODAY_WEEKDAY = WEEKDAYS[todayJs === 0 ? 6 : todayJs - 1];
+  let selectedDay = TODAY_WEEKDAY;
+  let selectedDiscount = 'ALL';
+  let selectedTypes = new Set();
+  let currentSort = 'time';
+  let filterTimer = null;
+
+  const CHECK_SVG =
+    '<svg class="chip-check" viewBox="0 0 16 16" aria-hidden="true">' +
+      '<polyline points="3.2 8.5 6.6 11.8 12.8 4.6"></polyline>' +
+    '</svg>';
+
+  // ================= 工具函式 =================
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function normStation(s) {
+    return String(s || '').trim().replace(/台/g, '臺');
+  }
+  function formatTrainType(raw) {
+    const s = String(raw || '').trim();
+    if (s === 'PP') return 'PP自強';
+    if (s === '3000') return '新自強3000';
+    if (s === '柴聯') return '柴自強';
+    return s;
+  }
+  function getTrainTypeColor(typeStr) {
+    if (!typeStr) return '#ff6f00';
+    if (typeStr.includes('普悠瑪')) return '#e60021';
+    if (typeStr.includes('太魯閣')) return '#f28500';
+    if (typeStr.includes('3000') || typeStr.includes('新自強')) return '#d84315';
+    if (typeStr.includes('莒光')) return '#ff9800';
+    if (typeStr.includes('柴聯') || typeStr.includes('柴自強')) return '#c25e00';
+    if (typeStr.includes('PP') || typeStr.includes('自強')) return '#ff6f00';
+    return '#16a34a';
+  }
+  function getLineLabel(lineCode) {
+    if (lineCode === 1) return '山線';
+    if (lineCode === 2) return '海線';
+    if (lineCode === 3) return '成追線';
+    return '';
+  }
+  function parseTimeToMin(t) {
+    if (!t || !t.includes(':')) return null;
+    const [h, m] = t.split(':').map(Number);
+    if (Number.isNaN(h) || Number.isNaN(m)) return null;
+    return h * 60 + m;
+  }
+  function formatDuration(dep, arr) {
+    const m1 = parseTimeToMin(dep);
+    const m2 = parseTimeToMin(arr);
+    if (m1 == null || m2 == null) return '';
+    let diff = m2 - m1;
+    if (diff < 0) diff += 1440;
+    const h = Math.floor(diff / 60);
+    const m = diff % 60;
+    return h > 0 ? `${h}時${String(m).padStart(2, '0')}分` : `${m}分`;
+  }
+  function discountRank(d) {
+    if (d === '5折') return 0.5;
+    if (d === '7折') return 0.7;
+    if (d === '8折') return 0.8;
+    return 1.0;
+  }
+  function discountClass(d) {
+    if (d === '5折') return 'd5';
+    if (d === '7折') return 'd7';
+    if (d === '8折') return 'd8';
+    return '';
+  }
+
+  // ================= 統一 M3 Expressive 輕點駐留委派器 =================
+  const PRESSABLE_SELECTOR = '.sort-btn, .chip-btn, .toggle-btn, .swap-btn, .back-to-top';
+  const MIN_PRESS_MS = 65;
+  const pressTimers = new WeakMap();
+  const pressStarts = new WeakMap();
+
+  document.addEventListener('pointerdown', (e) => {
+    const target = e.target && e.target.closest && e.target.closest(PRESSABLE_SELECTOR);
+    if (!target) return;
+    clearTimeout(pressTimers.get(target));
+    pressStarts.set(target, performance.now());
+    target.classList.add('is-pressed');
+  }, { passive: true });
+
+  const releasePressedTarget = (e) => {
+    const target = e.target && e.target.closest && e.target.closest(PRESSABLE_SELECTOR);
+    if (!target || !target.classList.contains('is-pressed')) return;
+    const elapsed = performance.now() - (pressStarts.get(target) || 0);
+    const remain = Math.max(0, MIN_PRESS_MS - elapsed);
+    pressTimers.set(target, setTimeout(() => {
+      target.classList.remove('is-pressed');
+    }, remain));
+  };
+
+  document.addEventListener('pointerup', releasePressedTarget, { passive: true });
+  document.addEventListener('pointercancel', releasePressedTarget, { passive: true });
+
+  // ================= 里程圖與 114/6/23 票價引擎 =================
+  function addEdge(u, v, dist, lineType) {
+    if (!u || !v || u === v || dist < 0) return;
+    if (!railGraph.has(u)) railGraph.set(u, []);
+    if (!railGraph.has(v)) railGraph.set(v, []);
+    const d = Math.round(dist * 10) / 10;
+    railGraph.get(u).push({ to: v, dist: d, lineType });
+    railGraph.get(v).push({ to: u, dist: d, lineType });
+  }
+
+  function buildRailGraph(mileJson) {
+    railGraph = new Map();
+    stationZones = { northOfZhunan: new Set(), southOfChanghua: new Set(), mountain: new Set(), coast: new Set() };
+    if (!mileJson || !Array.isArray(mileJson.lines)) return;
+
+    const lineOriginFallback = {
+      '縱貫線': '基隆', '縱貫線-海線': '竹南', '宜蘭線': '八堵', '北迴線': '蘇澳新',
+      '臺東線': '花蓮', '屏東線': '高雄', '南迴線': '枋寮', '平溪線': '三貂嶺',
+      '集集線': '二水', '成追線': '成功', '沙崙線': '中洲', '六家線': '竹中'
+    };
+
+    mileJson.lines.forEach(ln => {
+      const name = ln.line || '';
+      const isCoast = name.includes('海線');
+      const isChengzhui = name.includes('成追');
+      const lineType = isCoast ? 'coast' : (isChengzhui ? 'chengzhui' : (name === '縱貫線' ? 'main' : 'other'));
+
+      let origin = ln.origin || lineOriginFallback[name] || null;
+      const pts = [];
+      if (origin && !(ln.stations[0] && normStation(ln.stations[0].station) === normStation(origin))) {
+        pts.push({ station: normStation(origin), km: 0.0 });
+      }
+      (ln.stations || []).forEach(st => {
+        const stName = normStation(st.station);
+        let km = st.km;
+        if (km == null && st.mileages) {
+          const vals = Object.values(st.mileages).filter(v => typeof v === 'number');
+          if (vals.length > 0) km = vals[0];
+        }
+        if (stName && typeof km === 'number') pts.push({ station: stName, km });
+      });
+
+      for (let i = 0; i < pts.length - 1; i++) {
+        const a = pts[i], b = pts[i + 1];
+        const diff = Math.abs(b.km - a.km);
+        let edgeType = lineType;
+        if (name === '縱貫線') {
+          if (a.km >= 125.3 && b.km <= 210.9) edgeType = 'mountain';
+          if (a.km <= 125.3) stationZones.northOfZhunan.add(a.station);
+          if (b.km <= 125.3) stationZones.northOfZhunan.add(b.station);
+          if (a.km >= 210.9) stationZones.southOfChanghua.add(a.station);
+          if (b.km >= 210.9) stationZones.southOfChanghua.add(b.station);
+          if (a.km > 125.3 && a.km < 210.9) stationZones.mountain.add(a.station);
+        } else if (isCoast) {
+          if (a.station !== '竹南' && a.station !== '彰化') stationZones.coast.add(a.station);
+          if (b.station !== '竹南' && b.station !== '彰化') stationZones.coast.add(b.station);
+        }
+        addEdge(a.station, b.station, diff, edgeType);
+      }
+    });
+
+    const northLines = ['宜蘭線', '北迴線', '蘇澳新-蘇澳', '平溪線', '內灣線', '六家線', '深澳線'];
+    const southLines = ['屏東線', '南迴線', '集集線', '沙崙線'];
+    mileJson.lines.forEach(ln => {
+      if (northLines.includes(ln.line)) ln.stations.forEach(s => stationZones.northOfZhunan.add(normStation(s.station)));
+      if (southLines.includes(ln.line)) ln.stations.forEach(s => stationZones.southOfChanghua.add(normStation(s.station)));
+    });
+  }
+
+  function shortestPathKm(start, end, blockedTypes = new Set()) {
+    if (start === end) return 0;
+    if (!railGraph.has(start) || !railGraph.has(end)) return null;
+    const dist = new Map([[start, 0]]);
+    const visited = new Set();
+    while (true) {
+      let u = null, best = Infinity;
+      for (const [k, d] of dist) {
+        if (!visited.has(k) && d < best) { best = d; u = k; }
+      }
+      if (u === null || u === end) break;
+      visited.add(u);
+      for (const edge of (railGraph.get(u) || [])) {
+        if (blockedTypes.has(edge.lineType)) continue;
+        const nd = best + edge.dist;
+        if (nd < (dist.get(edge.to) ?? Infinity)) dist.set(edge.to, nd);
+      }
+    }
+    const ans = dist.get(end);
+    return ans == null ? null : Math.round(ans * 10) / 10;
+  }
+
+  function computeBillableKm(fromSt, toSt, train) {
+    const f = normStation(fromSt), t = normStation(toSt);
+    if (!f || !t || f === t) return null;
+
+    const crossMain =
+      (stationZones.northOfZhunan.has(f) && stationZones.southOfChanghua.has(t)) ||
+      (stationZones.southOfChanghua.has(f) && stationZones.northOfZhunan.has(t));
+
+    if (train && train.stops && train.stops.length >= 2) {
+      const idx1 = train.stops.findIndex(s => normStation(s.station) === f);
+      const idx2 = train.stops.findIndex(s => normStation(s.station) === t);
+      if (idx1 !== -1 && idx2 !== -1 && idx1 < idx2) {
+        let sum = 0;
+        let ok = true;
+        const block = new Set();
+        if (train.line === 1) block.add('coast');
+        else if (train.line === 2) block.add('mountain');
+
+        for (let i = idx1; i < idx2; i++) {
+          const a = normStation(train.stops[i].station);
+          const b = normStation(train.stops[i + 1].station);
+          let seg = shortestPathKm(a, b, block);
+          if (seg == null) seg = shortestPathKm(a, b);
+          if (seg == null) { ok = false; break; }
+          sum += seg;
+        }
+        if (ok) {
+          let km = Math.round(sum * 10) / 10;
+          if (crossMain && train.line === 2) {
+            km = Math.round((km - 4.7) * 10) / 10;
+            return { km, ruleNote: '海線班次按山線里程計費' };
+          }
+          const oneIsBranch =
+            (stationZones.mountain.has(f) || stationZones.coast.has(f)) !==
+            (stationZones.mountain.has(t) || stationZones.coast.has(t));
+          if (oneIsBranch) {
+            const sp = shortestPathKm(f, t);
+            if (sp != null && sp < km) return { km: sp, ruleNote: '按最短里程計費' };
+          }
+          return { km, ruleNote: '' };
+        }
+      }
+    }
+
+    const km = crossMain
+      ? shortestPathKm(f, t, new Set(['coast', 'chengzhui']))
+      : shortestPathKm(f, t);
+    return km == null ? null : { km, ruleNote: crossMain ? '按山線里程計費' : '' };
+  }
+
+  function calcFullFare(km, trainType) {
+    const d = Math.max(10, km);
+    const isChukuang = String(trainType || '').includes('莒光');
+    const rates = isChukuang
+      ? [2.61, 2.31, 2.12, 1.93, 1.73]
+      : [3.39, 3.00, 2.75, 2.50, 2.25];
+    const tiers = [50, 50, 100, 100, Infinity];
+    let rem = d, total = 0;
+    for (let i = 0; i < tiers.length && rem > 0; i++) {
+      const seg = Math.min(rem, tiers[i]);
+      total += seg * rates[i];
+      rem -= seg;
+    }
+    return Math.round(total);
+  }
+
+  // ================= 資料合併與載入 =================
+  function updateDataStatus() {
+    const statusPill = document.getElementById('data-status-pill');
+    const statusText = document.getElementById('data-status-text');
+    const readyCount = [discountData, mileData, timetableData].filter(Boolean).length;
+
+    if (readyCount === 3) {
+      statusPill.classList.remove('is-stale');
+      statusPill.classList.add('is-ok');
+      statusPill.removeAttribute('title');
+      statusText.textContent = `資料已就緒 (${mergedTrains.length} 班)`;
+    } else if (!fetchCompleted) {
+      statusPill.classList.remove('is-ok');
+      statusPill.classList.add('is-stale');
+      statusText.textContent = '資料載入中…';
+    } else {
+      statusPill.classList.remove('is-ok');
+      statusPill.classList.add('is-stale');
+      statusText.textContent = `資料載入異常 (${readyCount}/3)`;
+      if (failedFiles.length > 0) {
+        statusPill.title = '無法讀取：' + failedFiles.join('、');
+      }
+    }
+  }
+
+  function rebuildMergedData() {
+    if (mileData) buildRailGraph(mileData);
+
+    const ttMap = new Map();
+    if (timetableData && Array.isArray(timetableData.trains)) {
+      timetableData.trains.forEach(t => ttMap.set(String(t.train_no).trim(), t));
+    }
+
+    const stationSet = new Set();
+    if (mileData && Array.isArray(mileData.lines)) {
+      mileData.lines.forEach(ln => (ln.stations || []).forEach(s => stationSet.add(normStation(s.station))));
+    }
+
+    mergedTrains = [];
+    if (discountData && Array.isArray(discountData.trains)) {
+      discountData.trains.forEach(dt => {
+        const no = String(dt.train_no).trim();
+        const tt = ttMap.get(no) || null;
+        const stops = tt && Array.isArray(tt.stops) ? tt.stops : [];
+        stops.forEach(s => stationSet.add(normStation(s.station)));
+
+        mergedTrains.push({
+          train_no: no,
+          train_type: formatTrainType(dt.train_type || (tt && tt.train_type) || ''),
+          origin: normStation(dt.origin || (tt && tt.origin) || ''),
+          destination: normStation(dt.destination || (tt && tt.destination) || ''),
+          discounts: dt.discounts || {},
+          line: tt ? tt.line : 0,
+          direction: tt ? tt.direction : null,
+          service_day: tt ? (tt.service_day || {}) : {},
+          stops
+        });
+      });
+    }
+
+    allStationNames = Array.from(stationSet).filter(Boolean);
+    const dl = document.getElementById('station-datalist');
+    if (dl) dl.innerHTML = allStationNames.map(s => `<option value="${esc(s)}"></option>`).join('');
+
+    renderFilterChips();
+    updateDataStatus();
+    renderTrains();
+  }
+
+  function assignLoadedJson(json) {
+    if (!json || typeof json !== 'object') return;
+    if (Array.isArray(json.lines)) {
+      mileData = json;
+    } else if (Array.isArray(json.trains) && json.trains.length > 0) {
+      if ('discounts' in json.trains[0]) discountData = json;
+      else if ('stops' in json.trains[0]) timetableData = json;
+    }
+  }
+
+  async function tryAutoFetch() {
+    const files = [
+      '大學生優惠車次表.json',
+      'mile.json',
+      'discounted_timetable.json'
+    ];
+    failedFiles = [];
+    await Promise.all(files.map(async name => {
+      try {
+        const res = await fetch('./' + encodeURIComponent(name));
+        if (!res.ok) {
+          failedFiles.push(name);
+          return;
+        }
+        assignLoadedJson(await res.json());
+      } catch (_) {
+        failedFiles.push(name);
+      }
+    }));
+    fetchCompleted = true;
+    rebuildMergedData();
+  }
+
+  // ================= 篩選控制項（M3 Expressive Chips） =================
+  function renderFilterChips() {
+    // 星期 Chips（單選＋摺疊打勾）
+    const wkWrap = document.getElementById('weekday-chips');
+    const dayOptions = ['全部', ...WEEKDAYS];
+    wkWrap.innerHTML = dayOptions.map(d => {
+      const on = selectedDay === d;
+      return `<button type="button" class="chip-btn chip-accent chip-collapsible${on ? ' active' : ''}" aria-pressed="${on}" onclick="setWeekday('${d}')">` +
+        `<span class="chip-indicator" aria-hidden="true">${CHECK_SVG}</span><span>${d}</span></button>`;
+    }).join('');
+
+    // 折扣 Chips（單選＋色點轉打勾）
+    const discWrap = document.getElementById('discount-chips');
+    const discOpts = [
+      { id: 'ALL', label: '全部折扣', color: 'var(--accent-color)', accent: true, collapsible: true },
+      { id: '5折', label: '5 折', color: 'var(--disc-5-solid)', accent: false, collapsible: false },
+      { id: '7折', label: '7 折', color: 'var(--disc-7-solid)', accent: false, collapsible: false },
+      { id: '8折', label: '8 折', color: 'var(--disc-8-solid)', accent: false, collapsible: false }
+    ];
+    discWrap.innerHTML = discOpts.map(o => {
+      const on = selectedDiscount === o.id;
+      const cls = `chip-btn${o.accent ? ' chip-accent' : ''}${o.collapsible ? ' chip-collapsible' : ''}${on ? ' active' : ''}`;
+      const indicator = o.collapsible
+        ? `<span class="chip-indicator" aria-hidden="true">${CHECK_SVG}</span>`
+        : `<span class="chip-indicator" aria-hidden="true"><span class="chip-dot"></span>${CHECK_SVG}</span>`;
+      return `<button type="button" class="${cls}" style="--chip-color:${o.color};" aria-pressed="${on}" onclick="setDiscount('${o.id}')">${indicator}<span>${o.label}</span></button>`;
+    }).join('');
+
+    // 車種 Chips（複選＋色點轉打勾）
+    const typeWrap = document.getElementById('type-chips');
+    const types = Array.from(new Set(mergedTrains.map(t => t.train_type).filter(Boolean)));
+    const allOn = selectedTypes.size === 0;
+    typeWrap.innerHTML =
+      `<button type="button" class="chip-btn chip-accent chip-collapsible${allOn ? ' active' : ''}" aria-pressed="${allOn}" onclick="clearTypes()">` +
+        `<span class="chip-indicator" aria-hidden="true">${CHECK_SVG}</span><span>全部</span>` +
+      `</button>` +
+      types.map(tp => {
+        const on = selectedTypes.has(tp);
+        const col = getTrainTypeColor(tp);
+        return `<button type="button" class="chip-btn${on ? ' active' : ''}" style="--chip-color:${col};" aria-pressed="${on}" onclick="toggleType('${esc(tp)}')">` +
+          `<span class="chip-indicator" aria-hidden="true"><span class="chip-dot"></span>${CHECK_SVG}</span><span>${esc(tp)}</span>` +
+        `</button>`;
+      }).join('');
+  }
+
+  function setWeekday(d) {
+    selectedDay = d;
+    renderFilterChips();
+    renderTrains();
+  }
+  function setDiscount(d) {
+    selectedDiscount = d;
+    renderFilterChips();
+    renderTrains();
+  }
+  function clearTypes() {
+    selectedTypes.clear();
+    renderFilterChips();
+    renderTrains();
+  }
+  function toggleType(tp) {
+    if (selectedTypes.has(tp)) selectedTypes.delete(tp);
+    else selectedTypes.add(tp);
+    const allTypes = new Set(mergedTrains.map(t => t.train_type).filter(Boolean));
+    if (allTypes.size > 0 && selectedTypes.size === allTypes.size) selectedTypes.clear();
+    renderFilterChips();
+    renderTrains();
+  }
+  function setSort(s) {
+    currentSort = s;
+    const grp = document.getElementById('sort-btn-group');
+    grp.dataset.active = s;
+    grp.querySelectorAll('.sort-btn').forEach(b => {
+      const isOn = b.dataset.sort === s;
+      b.classList.toggle('active', isOn);
+      b.setAttribute('aria-pressed', String(isOn));
+    });
+    renderTrains();
+  }
+  function updateClearButtons() {
+    [['from-station', 'clear-from'], ['to-station', 'clear-to'], ['train-search', 'clear-train']].forEach(([i, b]) => {
+      const inp = document.getElementById(i), btn = document.getElementById(b);
+      if (inp && btn) btn.classList.toggle('is-visible', inp.value.trim().length > 0);
+    });
+  }
+  function onFilterInput() {
+    updateClearButtons();
+    clearTimeout(filterTimer);
+    filterTimer = setTimeout(renderTrains, 120);
+  }
+  function clearField(id) {
+    const inp = document.getElementById(id);
+    if (inp) { inp.value = ''; inp.focus(); }
+    updateClearButtons();
+    renderTrains();
+  }
+  function swapStations() {
+    const f = document.getElementById('from-station');
+    const t = document.getElementById('to-station');
+    const tmp = f.value; f.value = t.value; t.value = tmp;
+    updateClearButtons();
+    renderTrains();
+  }
+
+  // 手機端停靠站手風琴（參照範例檔 toggleStops 動畫）
+  function toggleStops(wrapperId, btn) {
+    const wrapper = document.getElementById(wrapperId);
+    const isOpen = wrapper.classList.toggle('active');
+    btn.classList.toggle('is-open', isOpen);
+    btn.setAttribute('aria-expanded', String(isOpen));
+    btn.querySelector('.toggle-label').textContent = isOpen ? '收合詳細停靠站' : btn.dataset.closedText;
+  }
+
+  // 鍵盤快捷鍵（`/` 快速聚焦搜尋、`Esc` 清除搜尋）
+  document.addEventListener('keydown', (e) => {
+    if (e.isComposing) return;
+    if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      const el = document.activeElement;
+      const isTyping = el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable);
+      if (!isTyping) {
+        const input = document.getElementById('from-station');
+        if (input) { e.preventDefault(); input.focus(); input.select(); }
+      }
+      return;
+    }
+    if (e.key === 'Escape') {
+      const el = document.activeElement;
+      if (el && el.classList && el.classList.contains('search-input')) {
+        if (el.value !== '') { e.preventDefault(); clearField(el.id); }
+        else el.blur();
+      }
+    }
+  });
+
+  // 回頂端按鈕（參照範例檔超過 1 屏高度顯示）
+  function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function updateBackToTop() {
+    const btn = document.getElementById('back-to-top');
+    if (btn) btn.classList.toggle('is-visible', window.scrollY > window.innerHeight * 0.8);
+  }
+  window.addEventListener('scroll', updateBackToTop, { passive: true });
+  window.addEventListener('resize', updateBackToTop);
+
+  // ================= 查詢與渲染 =================
+  function renderTrains() {
+    const listEl = document.getElementById('train-list');
+    const countEl = document.getElementById('result-count');
+    const hintEl = document.getElementById('route-fare-hint');
+
+    if (!discountData) {
+      if (!fetchCompleted) {
+        countEl.textContent = '資料載入中…';
+        listEl.innerHTML = '<div class="status-msg">正在讀取同目錄下的 JSON 資料…</div>';
+      } else {
+        countEl.textContent = '無法讀取優惠車次資料';
+        const missing = failedFiles.length > 0 ? `（${esc(failedFiles.join('、'))}）` : '';
+        listEl.innerHTML = `<div class="status-msg">無法讀取同目錄下的 JSON 資料檔${missing}，請確認三個 JSON 檔已與此 HTML 置於同一資料夾並透過網頁伺服器開啟。</div>`;
+      }
+      return;
+    }
+
+    const fromVal = normStation(document.getElementById('from-station').value);
+    const toVal = normStation(document.getElementById('to-station').value);
+    const trainQuery = document.getElementById('train-search').value.trim();
+    const hasPair = !!(fromVal && toVal && fromVal !== toVal);
+
+    const results = [];
+    for (const tr of mergedTrains) {
+      if (trainQuery && !tr.train_no.includes(trainQuery)) continue;
+      if (selectedTypes.size > 0 && !selectedTypes.has(tr.train_type)) continue;
+
+      let activeDiscount = null;
+      if (selectedDay === '全部') {
+        const vals = Object.values(tr.discounts).filter(Boolean);
+        if (vals.length === 0) continue;
+        if (selectedDiscount !== 'ALL' && !vals.includes(selectedDiscount)) continue;
+        activeDiscount = vals.sort((a, b) => discountRank(a) - discountRank(b))[0];
+      } else {
+        activeDiscount = tr.discounts[selectedDay] || null;
+        if (!activeDiscount) continue;
+        if (selectedDiscount !== 'ALL' && activeDiscount !== selectedDiscount) continue;
+        const dayIdx = WEEKDAYS.indexOf(selectedDay);
+        const tdxKey = TDX_DAY_KEYS[dayIdx];
+        if (tr.service_day && tdxKey in tr.service_day && !tr.service_day[tdxKey]) continue;
+      }
+
+      let fromIdx = -1, toIdx = -1;
+      if (tr.stops.length > 0) {
+        if (fromVal) fromIdx = tr.stops.findIndex(s => normStation(s.station) === fromVal);
+        if (toVal) toIdx = tr.stops.findIndex(s => normStation(s.station) === toVal);
+        if (fromVal && fromIdx === -1) continue;
+        if (toVal && toIdx === -1) continue;
+        if (hasPair && fromIdx >= toIdx) continue;
+      } else if (fromVal || toVal) {
+        if (fromVal && tr.origin !== fromVal) continue;
+        if (toVal && tr.destination !== toVal) continue;
+      }
+
+      let depTime = '', arrTime = '';
+      if (tr.stops.length > 0) {
+        const sFrom = fromIdx !== -1 ? tr.stops[fromIdx] : tr.stops[0];
+        const sTo = toIdx !== -1 ? tr.stops[toIdx] : tr.stops[tr.stops.length - 1];
+        depTime = sFrom.departure || sFrom.arrival || '';
+        arrTime = sTo.arrival || sTo.departure || '';
+      }
+
+      let fareInfo = null;
+      if (hasPair && mileData) {
+        const kmRes = computeBillableKm(fromVal, toVal, tr);
+        if (kmRes && kmRes.km > 0) {
+          const fullFare = calcFullFare(kmRes.km, tr.train_type);
+          const eligible = kmRes.km >= 50;
+          const mult = discountRank(activeDiscount);
+          const studentFare = eligible ? Math.round(fullFare * mult) : fullFare;
+          fareInfo = {
+            km: kmRes.km,
+            ruleNote: kmRes.ruleNote,
+            fullFare,
+            studentFare,
+            saved: fullFare - studentFare,
+            eligible
+          };
+        }
+      }
+
+      results.push({ tr, activeDiscount, fromIdx, toIdx, depTime, arrTime, fareInfo });
+    }
+
+    results.sort((a, b) => {
+      if (currentSort === 'price') {
+        const pa = a.fareInfo ? a.fareInfo.studentFare : (discountRank(a.activeDiscount) * 10000);
+        const pb = b.fareInfo ? b.fareInfo.studentFare : (discountRank(b.activeDiscount) * 10000);
+        if (pa !== pb) return pa - pb;
+      }
+      if (currentSort === 'train_no') {
+        return Number(a.tr.train_no) - Number(b.tr.train_no);
+      }
+      const ta = parseTimeToMin(a.depTime) ?? 9999;
+      const tb = parseTimeToMin(b.depTime) ?? 9999;
+      if (ta !== tb) return ta - tb;
+      return Number(a.tr.train_no) - Number(b.tr.train_no);
+    });
+
+    const routeText = hasPair ? `${fromVal} → ${toVal}` : (fromVal ? `從 ${fromVal} 出發` : (toVal ? `抵達 ${toVal}` : '全區間'));
+    countEl.innerHTML = `${esc(selectedDay)}・${esc(routeText)}：找到 <span class="summary-highlight">${results.length}</span> 班優惠車次`;
+
+    if (hasPair && results.length > 0 && results[0].fareInfo) {
+      const sampleKm = results[0].fareInfo.km;
+      hintEl.style.display = 'inline-block';
+      hintEl.textContent = sampleKm >= 50
+        ? `區間約 ${sampleKm.toFixed(1)} 公里・符合大學生優惠門檻`
+        : `區間 ${sampleKm.toFixed(1)} 公里（未滿 50 公里不享學生折扣）`;
+    } else {
+      hintEl.style.display = 'none';
+    }
+
+    if (results.length === 0) {
+      listEl.innerHTML = '<div class="status-msg">目前篩選條件下沒有符合的優惠車次，試試切換星期或清空部分條件。</div>';
+      return;
+    }
+
+    listEl.innerHTML = results.map(({ tr, activeDiscount, fromIdx, toIdx, depTime, arrTime, fareInfo }, index) => {
+      const color = getTrainTypeColor(tr.train_type);
+      const lineLabel = getLineLabel(tr.line);
+      const dur = formatDuration(depTime, arrTime);
+      const dCls = discountClass(activeDiscount);
+      const wrapperId = `stops-wrapper-${index}`;
+
+      const fareHtml = fareInfo ? `
+        <div class="fare-box">
+          <div class="fare-main">
+            <div>
+              <span class="fare-discounted mono">$${fareInfo.studentFare}</span>
+              ${fareInfo.eligible ? `<span class="fare-original mono">$${fareInfo.fullFare}</span>` : ''}
+            </div>
+            ${fareInfo.eligible
+              ? `<span class="fare-save">省 $${fareInfo.saved}</span>`
+              : `<span class="fare-meta">未滿 50km 無折扣</span>`}
+          </div>
+          <div class="fare-meta">營業里程 ${fareInfo.km.toFixed(1)} km${fareInfo.ruleNote ? '・' + esc(fareInfo.ruleNote) : ''}</div>
+        </div>
+      ` : '';
+
+      const weekHtml = `
+        <div class="week-grid">
+          ${WEEKDAYS.map(w => {
+            const d = tr.discounts[w];
+            const cls = [discountClass(d), selectedDay === w ? 'is-selected' : ''].filter(Boolean).join(' ');
+            return `<div class="week-cell ${cls}"><span class="wk-d">${w.slice(1)}</span><span class="wk-v">${d ? d.replace('折', '') : '-'}</span></div>`;
+          }).join('')}
+        </div>
+      `;
+
+      const totalStops = tr.stops.length;
+      const stopsHtml = totalStops > 0 ? tr.stops.map((st, idx) => {
+        const isEnd = idx === fromIdx || idx === toIdx;
+        const inRange = hasPair && idx > fromIdx && idx < toIdx;
+        const outside = hasPair && (idx < fromIdx || idx > toIdx);
+        const cls = isEnd ? 'is-endpoint' : (inRange ? 'is-in-range' : (outside ? 'is-outside' : ''));
+
+        let timeText = '';
+        if (idx === 0) timeText = `${st.departure || st.arrival}開`;
+        else if (idx === totalStops - 1) timeText = `${st.arrival || st.departure}到`;
+        else if (st.arrival === st.departure || !st.arrival) timeText = `${st.departure}開`;
+        else timeText = `${st.arrival}到→${st.departure}開`;
+
+        return `<div class="stop-item ${cls}"><span class="station-name">${esc(st.station)}</span><span class="time-info">${esc(timeText)}</span></div>`;
+      }).join('') : '<div class="stop-item"><span class="station-name">尚未載入停靠站時刻表</span></div>';
+
+      const closedText = `查看詳細停靠站 (${totalStops} 站)`;
+
+      return `
+        <article class="train-card" data-train-no="${esc(tr.train_no)}" style="border-left: 6px solid ${color};">
+          <div class="train-info-sidebar">
+            <div class="train-head-row">
+              <div class="train-no" style="color:${color};">${esc(tr.train_no)} 次</div>
+              <span class="discount-pill ${dCls}">${selectedDay === '全部' ? '最低 ' : ''}${esc(activeDiscount)}</span>
+            </div>
+            <div class="badge-group">
+              <span class="train-type-badge" style="background:${color};">${esc(tr.train_type)}</span>
+              ${lineLabel ? `<span class="line-type-badge">${esc(lineLabel)}</span>` : ''}
+            </div>
+            <div class="train-route">${esc(tr.origin)} → ${esc(tr.destination)}</div>
+            ${depTime ? `
+              <div class="journey-time-box">
+                <span class="journey-times mono">${esc(depTime)} → ${esc(arrTime)}</span>
+                ${dur ? `<span class="journey-dur">${esc(dur)}</span>` : ''}
+              </div>
+            ` : ''}
+            ${fareHtml}
+            ${weekHtml}
+          </div>
+          <button type="button" class="toggle-btn" data-closed-text="${closedText}" aria-expanded="false" aria-controls="${wrapperId}" onclick="toggleStops('${wrapperId}', this)">
+            <span class="toggle-label">${closedText}</span>
+            <span class="icon" aria-hidden="true">▼</span>
+          </button>
+          <div id="${wrapperId}" class="stops-wrapper">
+            <div class="stops-grid">${stopsHtml}</div>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  // 初始化
+  (function init() {
+    renderFilterChips();
+    tryAutoFetch();
+  })();
+</script>
+</body>
+</html>

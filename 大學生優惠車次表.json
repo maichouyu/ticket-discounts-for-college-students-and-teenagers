@@ -1,0 +1,2351 @@
+{
+  "title": "臺鐵公司大學生優惠車次表",
+  "notes": [
+    "註1：空白表示該日未提供大學生優惠。 ★ 5折 ● 7折 ◎ 8折",
+    "註2：本優惠適用車次、折扣內容及相關規定，本公司保有調整、變更或終止之權利。"
+  ],
+  "discount_legend": {
+    "★": "5折",
+    "●": "7折",
+    "◎": "8折"
+  },
+  "total_trains": 146,
+  "trains": [
+    {
+      "train_no": "21",
+      "route": "臺東 - 樹林",
+      "origin": "臺東",
+      "destination": "樹林",
+      "train_type": "普悠瑪",
+      "discounts": {
+        "週一": null,
+        "週二": null,
+        "週三": null,
+        "週四": null,
+        "週五": "7折",
+        "週六": null,
+        "週日": null
+      }
+    },
+    {
+      "train_no": "22",
+      "route": "樹林 - 臺東",
+      "origin": "樹林",
+      "destination": "臺東",
+      "train_type": "普悠瑪",
+      "discounts": {
+        "週一": null,
+        "週二": null,
+        "週三": null,
+        "週四": null,
+        "週五": "7折",
+        "週六": "7折",
+        "週日": null
+      }
+    },
+    {
+      "train_no": "101",
+      "route": "臺中 - 潮州",
+      "origin": "臺中",
+      "destination": "潮州",
+      "train_type": "PP",
+      "discounts": {
+        "週一": "5折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "5折",
+        "週五": "5折",
+        "週六": "5折",
+        "週日": "5折"
+      }
+    },
+    {
+      "train_no": "102",
+      "route": "斗六 - 七堵",
+      "origin": "斗六",
+      "destination": "七堵",
+      "train_type": "PP",
+      "discounts": {
+        "週一": "5折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "5折",
+        "週五": "5折",
+        "週六": "5折",
+        "週日": "5折"
+      }
+    },
+    {
+      "train_no": "103",
+      "route": "汐止 - 潮州",
+      "origin": "汐止",
+      "destination": "潮州",
+      "train_type": "PP",
+      "discounts": {
+        "週一": "7折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "5折",
+        "週五": "7折",
+        "週六": null,
+        "週日": "7折"
+      }
+    },
+    {
+      "train_no": "105",
+      "route": "基隆 - 潮州",
+      "origin": "基隆",
+      "destination": "潮州",
+      "train_type": "PP",
+      "discounts": {
+        "週一": "8折",
+        "週二": "7折",
+        "週三": "7折",
+        "週四": "7折",
+        "週五": "8折",
+        "週六": null,
+        "週日": "8折"
+      }
+    },
+    {
+      "train_no": "108",
+      "route": "潮州 - 七堵",
+      "origin": "潮州",
+      "destination": "七堵",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "8折",
+        "週二": "7折",
+        "週三": "5折",
+        "週四": "7折",
+        "週五": "7折",
+        "週六": null,
+        "週日": null
+      }
+    },
+    {
+      "train_no": "109",
+      "route": "基隆 - 屏東",
+      "origin": "基隆",
+      "destination": "屏東",
+      "train_type": "PP",
+      "discounts": {
+        "週一": "8折",
+        "週二": "7折",
+        "週三": "7折",
+        "週四": "7折",
+        "週五": "8折",
+        "週六": null,
+        "週日": null
+      }
+    },
+    {
+      "train_no": "110",
+      "route": "潮州 - 七堵",
+      "origin": "潮州",
+      "destination": "七堵",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "8折",
+        "週二": "7折",
+        "週三": "7折",
+        "週四": "7折",
+        "週五": "8折",
+        "週六": null,
+        "週日": "8折"
+      }
+    },
+    {
+      "train_no": "111",
+      "route": "七堵 - 枋寮",
+      "origin": "七堵",
+      "destination": "枋寮",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "8折",
+        "週二": "7折",
+        "週三": "7折",
+        "週四": "7折",
+        "週五": "8折",
+        "週六": null,
+        "週日": "8折"
+      }
+    },
+    {
+      "train_no": "112",
+      "route": "潮州 - 基隆",
+      "origin": "潮州",
+      "destination": "基隆",
+      "train_type": "PP",
+      "discounts": {
+        "週一": "7折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "5折",
+        "週五": "7折",
+        "週六": null,
+        "週日": "8折"
+      }
+    },
+    {
+      "train_no": "113",
+      "route": "七堵 - 彰化",
+      "origin": "七堵",
+      "destination": "彰化",
+      "train_type": "PP",
+      "discounts": {
+        "週一": "5折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "5折",
+        "週五": "5折",
+        "週六": null,
+        "週日": "7折"
+      }
+    },
+    {
+      "train_no": "114",
+      "route": "潮州 - 七堵",
+      "origin": "潮州",
+      "destination": "七堵",
+      "train_type": "PP",
+      "discounts": {
+        "週一": null,
+        "週二": "7折",
+        "週三": "7折",
+        "週四": "7折",
+        "週五": "8折",
+        "週六": null,
+        "週日": null
+      }
+    },
+    {
+      "train_no": "115",
+      "route": "基隆 - 屏東",
+      "origin": "基隆",
+      "destination": "屏東",
+      "train_type": "PP",
+      "discounts": {
+        "週一": "8折",
+        "週二": "7折",
+        "週三": "7折",
+        "週四": "7折",
+        "週五": "8折",
+        "週六": null,
+        "週日": null
+      }
+    },
+    {
+      "train_no": "118",
+      "route": "屏東 - 七堵",
+      "origin": "屏東",
+      "destination": "七堵",
+      "train_type": "PP",
+      "discounts": {
+        "週一": "7折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "7折",
+        "週五": "8折",
+        "週六": null,
+        "週日": null
+      }
+    },
+    {
+      "train_no": "119",
+      "route": "七堵 - 彰化",
+      "origin": "七堵",
+      "destination": "彰化",
+      "train_type": "PP",
+      "discounts": {
+        "週一": null,
+        "週二": null,
+        "週三": null,
+        "週四": null,
+        "週五": "7折",
+        "週六": "8折",
+        "週日": "7折"
+      }
+    },
+    {
+      "train_no": "120",
+      "route": "潮州 - 七堵",
+      "origin": "潮州",
+      "destination": "七堵",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "8折",
+        "週二": "7折",
+        "週三": "7折",
+        "週四": "7折",
+        "週五": null,
+        "週六": null,
+        "週日": null
+      }
+    },
+    {
+      "train_no": "121",
+      "route": "七堵 - 潮州",
+      "origin": "七堵",
+      "destination": "潮州",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "8折",
+        "週二": "7折",
+        "週三": "7折",
+        "週四": "7折",
+        "週五": null,
+        "週六": null,
+        "週日": null
+      }
+    },
+    {
+      "train_no": "122",
+      "route": "潮州 - 基隆",
+      "origin": "潮州",
+      "destination": "基隆",
+      "train_type": "PP",
+      "discounts": {
+        "週一": "7折",
+        "週二": "7折",
+        "週三": "7折",
+        "週四": "7折",
+        "週五": null,
+        "週六": null,
+        "週日": null
+      }
+    },
+    {
+      "train_no": "123",
+      "route": "七堵 - 屏東",
+      "origin": "七堵",
+      "destination": "屏東",
+      "train_type": "PP",
+      "discounts": {
+        "週一": "8折",
+        "週二": "7折",
+        "週三": "7折",
+        "週四": "8折",
+        "週五": null,
+        "週六": null,
+        "週日": null
+      }
+    },
+    {
+      "train_no": "125",
+      "route": "七堵 - 潮州",
+      "origin": "七堵",
+      "destination": "潮州",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "7折",
+        "週二": "7折",
+        "週三": "7折",
+        "週四": "7折",
+        "週五": null,
+        "週六": null,
+        "週日": null
+      }
+    },
+    {
+      "train_no": "127",
+      "route": "松山 - 彰化",
+      "origin": "松山",
+      "destination": "彰化",
+      "train_type": "普悠瑪",
+      "discounts": {
+        "週一": null,
+        "週二": null,
+        "週三": null,
+        "週四": null,
+        "週五": null,
+        "週六": "7折",
+        "週日": null
+      }
+    },
+    {
+      "train_no": "128",
+      "route": "潮州 - 基隆",
+      "origin": "潮州",
+      "destination": "基隆",
+      "train_type": "PP",
+      "discounts": {
+        "週一": "7折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "7折",
+        "週五": "8折",
+        "週六": "8折",
+        "週日": null
+      }
+    },
+    {
+      "train_no": "129",
+      "route": "基隆 - 潮州",
+      "origin": "基隆",
+      "destination": "潮州",
+      "train_type": "PP",
+      "discounts": {
+        "週一": "7折",
+        "週二": "7折",
+        "週三": "7折",
+        "週四": "8折",
+        "週五": null,
+        "週六": null,
+        "週日": null
+      }
+    },
+    {
+      "train_no": "130",
+      "route": "彰化 - 基隆",
+      "origin": "彰化",
+      "destination": "基隆",
+      "train_type": "PP",
+      "discounts": {
+        "週一": "5折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "5折",
+        "週五": "7折",
+        "週六": "7折",
+        "週日": null
+      }
+    },
+    {
+      "train_no": "131",
+      "route": "七堵 - 潮州",
+      "origin": "七堵",
+      "destination": "潮州",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "8折",
+        "週二": "7折",
+        "週三": "7折",
+        "週四": "8折",
+        "週五": null,
+        "週六": null,
+        "週日": null
+      }
+    },
+    {
+      "train_no": "132",
+      "route": "枋寮 - 七堵",
+      "origin": "枋寮",
+      "destination": "七堵",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "8折",
+        "週二": "7折",
+        "週三": "7折",
+        "週四": "8折",
+        "週五": null,
+        "週六": null,
+        "週日": null
+      }
+    },
+    {
+      "train_no": "133",
+      "route": "七堵 - 潮州",
+      "origin": "七堵",
+      "destination": "潮州",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "8折",
+        "週二": "7折",
+        "週三": "7折",
+        "週四": "8折",
+        "週五": null,
+        "週六": null,
+        "週日": null
+      }
+    },
+    {
+      "train_no": "134",
+      "route": "屏東 - 基隆",
+      "origin": "屏東",
+      "destination": "基隆",
+      "train_type": "PP",
+      "discounts": {
+        "週一": "7折",
+        "週二": "7折",
+        "週三": "7折",
+        "週四": "7折",
+        "週五": null,
+        "週六": null,
+        "週日": null
+      }
+    },
+    {
+      "train_no": "135",
+      "route": "七堵 - 屏東",
+      "origin": "七堵",
+      "destination": "屏東",
+      "train_type": "PP",
+      "discounts": {
+        "週一": "5折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "7折",
+        "週五": null,
+        "週六": "8折",
+        "週日": null
+      }
+    },
+    {
+      "train_no": "138",
+      "route": "屏東 - 七堵",
+      "origin": "屏東",
+      "destination": "七堵",
+      "train_type": "PP",
+      "discounts": {
+        "週一": "7折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "7折",
+        "週五": null,
+        "週六": null,
+        "週日": null
+      }
+    },
+    {
+      "train_no": "139",
+      "route": "七堵 - 潮州",
+      "origin": "七堵",
+      "destination": "潮州",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "5折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "7折",
+        "週五": null,
+        "週六": "8折",
+        "週日": null
+      }
+    },
+    {
+      "train_no": "141",
+      "route": "七堵 - 潮州",
+      "origin": "七堵",
+      "destination": "潮州",
+      "train_type": "PP",
+      "discounts": {
+        "週一": "5折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "5折",
+        "週五": "8折",
+        "週六": "5折",
+        "週日": null
+      }
+    },
+    {
+      "train_no": "142",
+      "route": "潮州 - 七堵",
+      "origin": "潮州",
+      "destination": "七堵",
+      "train_type": "PP",
+      "discounts": {
+        "週一": "7折",
+        "週二": "5折",
+        "週三": "7折",
+        "週四": "7折",
+        "週五": null,
+        "週六": null,
+        "週日": null
+      }
+    },
+    {
+      "train_no": "143",
+      "route": "七堵 - 潮州",
+      "origin": "七堵",
+      "destination": "潮州",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "7折",
+        "週二": "5折",
+        "週三": "7折",
+        "週四": "8折",
+        "週五": null,
+        "週六": null,
+        "週日": null
+      }
+    },
+    {
+      "train_no": "144",
+      "route": "潮州 - 基隆",
+      "origin": "潮州",
+      "destination": "基隆",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "5折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "7折",
+        "週五": null,
+        "週六": null,
+        "週日": null
+      }
+    },
+    {
+      "train_no": "145",
+      "route": "七堵 - 潮州",
+      "origin": "七堵",
+      "destination": "潮州",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "5折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "7折",
+        "週五": null,
+        "週六": "8折",
+        "週日": null
+      }
+    },
+    {
+      "train_no": "146",
+      "route": "潮州 - 七堵",
+      "origin": "潮州",
+      "destination": "七堵",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "7折",
+        "週二": "7折",
+        "週三": "5折",
+        "週四": "7折",
+        "週五": null,
+        "週六": "8折",
+        "週日": null
+      }
+    },
+    {
+      "train_no": "148",
+      "route": "彰化 - 南港",
+      "origin": "彰化",
+      "destination": "南港",
+      "train_type": "普悠瑪",
+      "discounts": {
+        "週一": null,
+        "週二": null,
+        "週三": null,
+        "週四": null,
+        "週五": null,
+        "週六": "7折",
+        "週日": null
+      }
+    },
+    {
+      "train_no": "149",
+      "route": "基隆 - 潮州",
+      "origin": "基隆",
+      "destination": "潮州",
+      "train_type": "PP",
+      "discounts": {
+        "週一": "5折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "7折",
+        "週五": null,
+        "週六": "7折",
+        "週日": null
+      }
+    },
+    {
+      "train_no": "150",
+      "route": "屏東 - 七堵",
+      "origin": "屏東",
+      "destination": "七堵",
+      "train_type": "PP",
+      "discounts": {
+        "週一": "5折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "5折",
+        "週五": null,
+        "週六": "7折",
+        "週日": null
+      }
+    },
+    {
+      "train_no": "152",
+      "route": "潮州 - 汐止",
+      "origin": "潮州",
+      "destination": "汐止",
+      "train_type": "PP",
+      "discounts": {
+        "週一": "5折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "5折",
+        "週五": "8折",
+        "週六": "7折",
+        "週日": null
+      }
+    },
+    {
+      "train_no": "154",
+      "route": "潮州 - 南港",
+      "origin": "潮州",
+      "destination": "南港",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "7折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "7折",
+        "週五": null,
+        "週六": null,
+        "週日": null
+      }
+    },
+    {
+      "train_no": "155",
+      "route": "七堵 - 臺中",
+      "origin": "七堵",
+      "destination": "臺中",
+      "train_type": "PP",
+      "discounts": {
+        "週一": "5折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "5折",
+        "週五": null,
+        "週六": "8折",
+        "週日": null
+      }
+    },
+    {
+      "train_no": "156",
+      "route": "屏東 - 嘉義",
+      "origin": "屏東",
+      "destination": "嘉義",
+      "train_type": "PP",
+      "discounts": {
+        "週一": "5折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "5折",
+        "週五": "5折",
+        "週六": "7折",
+        "週日": "8折"
+      }
+    },
+    {
+      "train_no": "157",
+      "route": "七堵 - 苗栗",
+      "origin": "七堵",
+      "destination": "苗栗",
+      "train_type": "PP",
+      "discounts": {
+        "週一": "5折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "5折",
+        "週五": "5折",
+        "週六": "5折",
+        "週日": "5折"
+      }
+    },
+    {
+      "train_no": "158",
+      "route": "彰化 - 七堵",
+      "origin": "彰化",
+      "destination": "七堵",
+      "train_type": "PP",
+      "discounts": {
+        "週一": null,
+        "週二": null,
+        "週三": null,
+        "週四": null,
+        "週五": "7折",
+        "週六": "7折",
+        "週日": null
+      }
+    },
+    {
+      "train_no": "164",
+      "route": "臺東 - 七堵",
+      "origin": "臺東",
+      "destination": "七堵",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "5折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "5折",
+        "週五": "5折",
+        "週六": "5折",
+        "週日": "5折"
+      }
+    },
+    {
+      "train_no": "167",
+      "route": "七堵 - 臺東",
+      "origin": "七堵",
+      "destination": "臺東",
+      "train_type": "3000",
+      "discounts": {
+        "週一": null,
+        "週二": "8折",
+        "週三": null,
+        "週四": null,
+        "週五": null,
+        "週六": null,
+        "週日": null
+      }
+    },
+    {
+      "train_no": "168",
+      "route": "臺東 - 七堵",
+      "origin": "臺東",
+      "destination": "七堵",
+      "train_type": "3000",
+      "discounts": {
+        "週一": null,
+        "週二": "8折",
+        "週三": "8折",
+        "週四": null,
+        "週五": null,
+        "週六": null,
+        "週日": null
+      }
+    },
+    {
+      "train_no": "171",
+      "route": "松山 - 高雄",
+      "origin": "松山",
+      "destination": "高雄",
+      "train_type": "普悠瑪",
+      "discounts": {
+        "週一": "7折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "5折",
+        "週五": "7折",
+        "週六": "8折",
+        "週日": "8折"
+      }
+    },
+    {
+      "train_no": "172",
+      "route": "潮州 - 七堵",
+      "origin": "潮州",
+      "destination": "七堵",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "8折",
+        "週二": "7折",
+        "週三": "7折",
+        "週四": "7折",
+        "週五": null,
+        "週六": null,
+        "週日": null
+      }
+    },
+    {
+      "train_no": "175",
+      "route": "七堵 - 潮州",
+      "origin": "七堵",
+      "destination": "潮州",
+      "train_type": "PP",
+      "discounts": {
+        "週一": "8折",
+        "週二": "7折",
+        "週三": "7折",
+        "週四": null,
+        "週五": null,
+        "週六": null,
+        "週日": null
+      }
+    },
+    {
+      "train_no": "176",
+      "route": "潮州 - 瑞芳",
+      "origin": "潮州",
+      "destination": "瑞芳",
+      "train_type": "PP",
+      "discounts": {
+        "週一": "7折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "7折",
+        "週五": "8折",
+        "週六": "7折",
+        "週日": null
+      }
+    },
+    {
+      "train_no": "178",
+      "route": "高雄 - 松山",
+      "origin": "高雄",
+      "destination": "松山",
+      "train_type": "普悠瑪",
+      "discounts": {
+        "週一": "5折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "5折",
+        "週五": "5折",
+        "週六": "8折",
+        "週日": "7折"
+      }
+    },
+    {
+      "train_no": "179",
+      "route": "七堵 - 潮州",
+      "origin": "七堵",
+      "destination": "潮州",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "5折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "5折",
+        "週五": "7折",
+        "週六": "5折",
+        "週日": null
+      }
+    },
+    {
+      "train_no": "180",
+      "route": "潮州 - 七堵",
+      "origin": "潮州",
+      "destination": "七堵",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "5折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "5折",
+        "週五": "7折",
+        "週六": "7折",
+        "週日": null
+      }
+    },
+    {
+      "train_no": "191",
+      "route": "臺中 - 潮州",
+      "origin": "臺中",
+      "destination": "潮州",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "5折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "5折",
+        "週五": "7折",
+        "週六": null,
+        "週日": "5折"
+      }
+    },
+    {
+      "train_no": "193",
+      "route": "七堵 - 彰化",
+      "origin": "七堵",
+      "destination": "彰化",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "5折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "5折",
+        "週五": "7折",
+        "週六": null,
+        "週日": "5折"
+      }
+    },
+    {
+      "train_no": "194",
+      "route": "斗六 - 七堵",
+      "origin": "斗六",
+      "destination": "七堵",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "7折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "5折",
+        "週五": "7折",
+        "週六": null,
+        "週日": null
+      }
+    },
+    {
+      "train_no": "196",
+      "route": "潮州 - 臺中",
+      "origin": "潮州",
+      "destination": "臺中",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "5折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "5折",
+        "週五": "8折",
+        "週六": "8折",
+        "週日": null
+      }
+    },
+    {
+      "train_no": "198",
+      "route": "潮州 - 新營",
+      "origin": "潮州",
+      "destination": "新營",
+      "train_type": "PP",
+      "discounts": {
+        "週一": "5折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "5折",
+        "週五": "5折",
+        "週六": null,
+        "週日": null
+      }
+    },
+    {
+      "train_no": "199",
+      "route": "新營 - 潮州",
+      "origin": "新營",
+      "destination": "潮州",
+      "train_type": "PP",
+      "discounts": {
+        "週一": "5折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "5折",
+        "週五": "5折",
+        "週六": null,
+        "週日": null
+      }
+    },
+    {
+      "train_no": "203",
+      "route": "花蓮 - 樹林",
+      "origin": "花蓮",
+      "destination": "樹林",
+      "train_type": "普悠瑪",
+      "discounts": {
+        "週一": "7折",
+        "週二": "7折",
+        "週三": "5折",
+        "週四": "7折",
+        "週五": "7折",
+        "週六": "8折",
+        "週日": "7折"
+      }
+    },
+    {
+      "train_no": "207",
+      "route": "壽豐 - 樹林",
+      "origin": "壽豐",
+      "destination": "樹林",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "7折",
+        "週二": "7折",
+        "週三": "7折",
+        "週四": "7折",
+        "週五": "7折",
+        "週六": "8折",
+        "週日": "7折"
+      }
+    },
+    {
+      "train_no": "209",
+      "route": "花蓮 - 樹林",
+      "origin": "花蓮",
+      "destination": "樹林",
+      "train_type": "柴聯",
+      "discounts": {
+        "週一": "7折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "5折",
+        "週五": "5折",
+        "週六": "7折",
+        "週日": "7折"
+      }
+    },
+    {
+      "train_no": "213",
+      "route": "花蓮 - 樹林",
+      "origin": "花蓮",
+      "destination": "樹林",
+      "train_type": "3000",
+      "discounts": {
+        "週一": null,
+        "週二": null,
+        "週三": null,
+        "週四": null,
+        "週五": "5折",
+        "週六": "5折",
+        "週日": "7折"
+      }
+    },
+    {
+      "train_no": "214",
+      "route": "樹林 - 花蓮",
+      "origin": "樹林",
+      "destination": "花蓮",
+      "train_type": "3000",
+      "discounts": {
+        "週一": null,
+        "週二": null,
+        "週三": null,
+        "週四": null,
+        "週五": null,
+        "週六": "7折",
+        "週日": "5折"
+      }
+    },
+    {
+      "train_no": "215",
+      "route": "花蓮 - 樹林",
+      "origin": "花蓮",
+      "destination": "樹林",
+      "train_type": "3000",
+      "discounts": {
+        "週一": null,
+        "週二": null,
+        "週三": null,
+        "週四": null,
+        "週五": null,
+        "週六": "5折",
+        "週日": null
+      }
+    },
+    {
+      "train_no": "217",
+      "route": "花蓮 - 樹林",
+      "origin": "花蓮",
+      "destination": "樹林",
+      "train_type": "太魯閣",
+      "discounts": {
+        "週一": "7折",
+        "週二": "7折",
+        "週三": "7折",
+        "週四": "7折",
+        "週五": "8折",
+        "週六": "8折",
+        "週日": null
+      }
+    },
+    {
+      "train_no": "218",
+      "route": "樹林 - 花蓮",
+      "origin": "樹林",
+      "destination": "花蓮",
+      "train_type": "太魯閣",
+      "discounts": {
+        "週一": "7折",
+        "週二": "7折",
+        "週三": "7折",
+        "週四": "7折",
+        "週五": "8折",
+        "週六": null,
+        "週日": "7折"
+      }
+    },
+    {
+      "train_no": "219",
+      "route": "花蓮 - 樹林",
+      "origin": "花蓮",
+      "destination": "樹林",
+      "train_type": "普悠瑪",
+      "discounts": {
+        "週一": "7折",
+        "週二": "7折",
+        "週三": "7折",
+        "週四": "7折",
+        "週五": null,
+        "週六": null,
+        "週日": null
+      }
+    },
+    {
+      "train_no": "221",
+      "route": "花蓮 - 樹林",
+      "origin": "花蓮",
+      "destination": "樹林",
+      "train_type": "柴聯",
+      "discounts": {
+        "週一": "7折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "7折",
+        "週五": "8折",
+        "週六": "7折",
+        "週日": null
+      }
+    },
+    {
+      "train_no": "223",
+      "route": "花蓮 - 樹林",
+      "origin": "花蓮",
+      "destination": "樹林",
+      "train_type": "3000",
+      "discounts": {
+        "週一": null,
+        "週二": null,
+        "週三": null,
+        "週四": null,
+        "週五": "7折",
+        "週六": null,
+        "週日": null
+      }
+    },
+    {
+      "train_no": "224",
+      "route": "樹林 - 花蓮",
+      "origin": "樹林",
+      "destination": "花蓮",
+      "train_type": "普悠瑪",
+      "discounts": {
+        "週一": "7折",
+        "週二": "7折",
+        "週三": "7折",
+        "週四": "7折",
+        "週五": "8折",
+        "週六": null,
+        "週日": "8折"
+      }
+    },
+    {
+      "train_no": "228",
+      "route": "樹林 - 花蓮",
+      "origin": "樹林",
+      "destination": "花蓮",
+      "train_type": "普悠瑪",
+      "discounts": {
+        "週一": "8折",
+        "週二": "7折",
+        "週三": "7折",
+        "週四": "7折",
+        "週五": null,
+        "週六": null,
+        "週日": null
+      }
+    },
+    {
+      "train_no": "230",
+      "route": "花蓮 - 壽豐",
+      "origin": "花蓮",
+      "destination": "壽豐",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "5折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "5折",
+        "週五": null,
+        "週六": null,
+        "週日": null
+      }
+    },
+    {
+      "train_no": "231",
+      "route": "花蓮 - 樹林",
+      "origin": "花蓮",
+      "destination": "樹林",
+      "train_type": "太魯閣",
+      "discounts": {
+        "週一": "8折",
+        "週二": "8折",
+        "週三": "8折",
+        "週四": null,
+        "週五": null,
+        "週六": null,
+        "週日": null
+      }
+    },
+    {
+      "train_no": "232",
+      "route": "樹林 - 壽豐",
+      "origin": "樹林",
+      "destination": "壽豐",
+      "train_type": "3000",
+      "discounts": {
+        "週一": null,
+        "週二": null,
+        "週三": null,
+        "週四": null,
+        "週五": "8折",
+        "週六": "7折",
+        "週日": "7折"
+      }
+    },
+    {
+      "train_no": "234",
+      "route": "樹林 - 花蓮",
+      "origin": "樹林",
+      "destination": "花蓮",
+      "train_type": "太魯閣",
+      "discounts": {
+        "週一": null,
+        "週二": null,
+        "週三": null,
+        "週四": null,
+        "週五": null,
+        "週六": null,
+        "週日": "7折"
+      }
+    },
+    {
+      "train_no": "235",
+      "route": "花蓮 - 樹林",
+      "origin": "花蓮",
+      "destination": "樹林",
+      "train_type": "普悠瑪",
+      "discounts": {
+        "週一": "5折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "7折",
+        "週五": "7折",
+        "週六": "7折",
+        "週日": null
+      }
+    },
+    {
+      "train_no": "236",
+      "route": "樹林 - 花蓮",
+      "origin": "樹林",
+      "destination": "花蓮",
+      "train_type": "普悠瑪",
+      "discounts": {
+        "週一": null,
+        "週二": null,
+        "週三": null,
+        "週四": null,
+        "週五": "8折",
+        "週六": null,
+        "週日": null
+      }
+    },
+    {
+      "train_no": "237",
+      "route": "花蓮 - 樹林",
+      "origin": "花蓮",
+      "destination": "樹林",
+      "train_type": "普悠瑪",
+      "discounts": {
+        "週一": null,
+        "週二": null,
+        "週三": null,
+        "週四": null,
+        "週五": "5折",
+        "週六": null,
+        "週日": "8折"
+      }
+    },
+    {
+      "train_no": "238",
+      "route": "樹林-花蓮",
+      "origin": "樹林",
+      "destination": "花蓮",
+      "train_type": "柴聯",
+      "discounts": {
+        "週一": "5折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "5折",
+        "週五": "7折",
+        "週六": "7折",
+        "週日": null
+      }
+    },
+    {
+      "train_no": "246",
+      "route": "樹林 - 花蓮",
+      "origin": "樹林",
+      "destination": "花蓮",
+      "train_type": "柴聯",
+      "discounts": {
+        "週一": "5折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "5折",
+        "週五": "5折",
+        "週六": "5折",
+        "週日": "5折"
+      }
+    },
+    {
+      "train_no": "248",
+      "route": "樹林 - 花蓮",
+      "origin": "樹林",
+      "destination": "花蓮",
+      "train_type": "太魯閣",
+      "discounts": {
+        "週一": "7折",
+        "週二": "7折",
+        "週三": "7折",
+        "週四": "7折",
+        "週五": null,
+        "週六": null,
+        "週日": null
+      }
+    },
+    {
+      "train_no": "250",
+      "route": "樹林 - 花蓮",
+      "origin": "樹林",
+      "destination": "花蓮",
+      "train_type": "3000",
+      "discounts": {
+        "週一": null,
+        "週二": null,
+        "週三": null,
+        "週四": null,
+        "週五": "8折",
+        "週六": null,
+        "週日": "7折"
+      }
+    },
+    {
+      "train_no": "252",
+      "route": "樹林 - 壽豐",
+      "origin": "樹林",
+      "destination": "壽豐",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "5折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "5折",
+        "週五": "8折",
+        "週六": "5折",
+        "週日": null
+      }
+    },
+    {
+      "train_no": "256",
+      "route": "樹林 - 花蓮",
+      "origin": "樹林",
+      "destination": "花蓮",
+      "train_type": "普悠瑪",
+      "discounts": {
+        "週一": "5折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "5折",
+        "週五": "7折",
+        "週六": "5折",
+        "週日": "5折"
+      }
+    },
+    {
+      "train_no": "270",
+      "route": "嘉義 - 花蓮",
+      "origin": "嘉義",
+      "destination": "花蓮",
+      "train_type": "PP",
+      "discounts": {
+        "週一": "7折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "5折",
+        "週五": "7折",
+        "週六": "8折",
+        "週日": "7折"
+      }
+    },
+    {
+      "train_no": "272",
+      "route": "苗栗 - 花蓮",
+      "origin": "苗栗",
+      "destination": "花蓮",
+      "train_type": "PP",
+      "discounts": {
+        "週一": "5折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "5折",
+        "週五": "5折",
+        "週六": "7折",
+        "週日": "5折"
+      }
+    },
+    {
+      "train_no": "277",
+      "route": "花蓮 - 斗南",
+      "origin": "花蓮",
+      "destination": "斗南",
+      "train_type": "PP",
+      "discounts": {
+        "週一": "5折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "5折",
+        "週五": "8折",
+        "週六": "7折",
+        "週日": null
+      }
+    },
+    {
+      "train_no": "278",
+      "route": "彰化 - 花蓮",
+      "origin": "彰化",
+      "destination": "花蓮",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "8折",
+        "週二": "8折",
+        "週三": "8折",
+        "週四": "8折",
+        "週五": null,
+        "週六": null,
+        "週日": "8折"
+      }
+    },
+    {
+      "train_no": "280",
+      "route": "斗六 - 花蓮",
+      "origin": "斗六",
+      "destination": "花蓮",
+      "train_type": "3000",
+      "discounts": {
+        "週一": null,
+        "週二": "8折",
+        "週三": "8折",
+        "週四": "8折",
+        "週五": null,
+        "週六": null,
+        "週日": "8折"
+      }
+    },
+    {
+      "train_no": "281",
+      "route": "花蓮 - 屏東",
+      "origin": "花蓮",
+      "destination": "屏東",
+      "train_type": "PP",
+      "discounts": {
+        "週一": "5折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "5折",
+        "週五": "7折",
+        "週六": "7折",
+        "週日": null
+      }
+    },
+    {
+      "train_no": "283",
+      "route": "壽豐 - 斗六",
+      "origin": "壽豐",
+      "destination": "斗六",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "5折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "7折",
+        "週五": null,
+        "週六": "8折",
+        "週日": null
+      }
+    },
+    {
+      "train_no": "285",
+      "route": "花蓮 - 彰化",
+      "origin": "花蓮",
+      "destination": "彰化",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "5折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "7折",
+        "週五": "8折",
+        "週六": "8折",
+        "週日": null
+      }
+    },
+    {
+      "train_no": "288",
+      "route": "彰化 - 花蓮",
+      "origin": "彰化",
+      "destination": "花蓮",
+      "train_type": "普悠瑪",
+      "discounts": {
+        "週一": "8折",
+        "週二": "7折",
+        "週三": "7折",
+        "週四": "8折",
+        "週五": null,
+        "週六": null,
+        "週日": null
+      }
+    },
+    {
+      "train_no": "301",
+      "route": "臺南 - 花蓮",
+      "origin": "臺南",
+      "destination": "花蓮",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "8折",
+        "週二": "8折",
+        "週三": "7折",
+        "週四": "7折",
+        "週五": null,
+        "週六": null,
+        "週日": "7折"
+      }
+    },
+    {
+      "train_no": "304",
+      "route": "臺東 - 新左營",
+      "origin": "臺東",
+      "destination": "新左營",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "8折",
+        "週二": "7折",
+        "週三": "7折",
+        "週四": null,
+        "週五": null,
+        "週六": null,
+        "週日": "7折"
+      }
+    },
+    {
+      "train_no": "305",
+      "route": "新左營 - 臺東",
+      "origin": "新左營",
+      "destination": "臺東",
+      "train_type": "普悠瑪",
+      "discounts": {
+        "週一": null,
+        "週二": null,
+        "週三": null,
+        "週四": null,
+        "週五": null,
+        "週六": "7折",
+        "週日": null
+      }
+    },
+    {
+      "train_no": "306",
+      "route": "花蓮 - 新左營",
+      "origin": "花蓮",
+      "destination": "新左營",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "7折",
+        "週二": "7折",
+        "週三": "7折",
+        "週四": "7折",
+        "週五": "8折",
+        "週六": null,
+        "週日": "7折"
+      }
+    },
+    {
+      "train_no": "310",
+      "route": "臺東 - 新左營",
+      "origin": "臺東",
+      "destination": "新左營",
+      "train_type": "普悠瑪",
+      "discounts": {
+        "週一": null,
+        "週二": null,
+        "週三": null,
+        "週四": null,
+        "週五": null,
+        "週六": null,
+        "週日": "7折"
+      }
+    },
+    {
+      "train_no": "314",
+      "route": "臺東 - 新左營",
+      "origin": "臺東",
+      "destination": "新左營",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "7折",
+        "週二": "7折",
+        "週三": "7折",
+        "週四": "8折",
+        "週五": null,
+        "週六": "8折",
+        "週日": null
+      }
+    },
+    {
+      "train_no": "323",
+      "route": "新左營 - 花蓮",
+      "origin": "新左營",
+      "destination": "花蓮",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "5折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "7折",
+        "週五": null,
+        "週六": "7折",
+        "週日": null
+      }
+    },
+    {
+      "train_no": "324",
+      "route": "花蓮 - 臺南",
+      "origin": "花蓮",
+      "destination": "臺南",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "8折",
+        "週二": "7折",
+        "週三": "8折",
+        "週四": "8折",
+        "週五": null,
+        "週六": "8折",
+        "週日": null
+      }
+    },
+    {
+      "train_no": "327",
+      "route": "新左營 - 臺東",
+      "origin": "新左營",
+      "destination": "臺東",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "5折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "5折",
+        "週五": "5折",
+        "週六": "5折",
+        "週日": "7折"
+      }
+    },
+    {
+      "train_no": "386",
+      "route": "臺東 - 臺中",
+      "origin": "臺東",
+      "destination": "臺中",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "8折",
+        "週二": "7折",
+        "週三": "7折",
+        "週四": null,
+        "週五": null,
+        "週六": null,
+        "週日": null
+      }
+    },
+    {
+      "train_no": "401",
+      "route": "臺東 - 樹林",
+      "origin": "臺東",
+      "destination": "樹林",
+      "train_type": "普悠瑪",
+      "discounts": {
+        "週一": null,
+        "週二": "8折",
+        "週三": "8折",
+        "週四": "8折",
+        "週五": "8折",
+        "週六": "8折",
+        "週日": "7折"
+      }
+    },
+    {
+      "train_no": "402",
+      "route": "樹林 - 知本",
+      "origin": "樹林",
+      "destination": "知本",
+      "train_type": "普悠瑪",
+      "discounts": {
+        "週一": "8折",
+        "週二": "7折",
+        "週三": "7折",
+        "週四": "7折",
+        "週五": "8折",
+        "週六": null,
+        "週日": "7折"
+      }
+    },
+    {
+      "train_no": "405",
+      "route": "臺東 - 樹林",
+      "origin": "臺東",
+      "destination": "樹林",
+      "train_type": "3000",
+      "discounts": {
+        "週一": null,
+        "週二": null,
+        "週三": null,
+        "週四": null,
+        "週五": "7折",
+        "週六": "8折",
+        "週日": "7折"
+      }
+    },
+    {
+      "train_no": "406",
+      "route": "樹林 - 臺東",
+      "origin": "樹林",
+      "destination": "臺東",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "7折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "7折",
+        "週五": "7折",
+        "週六": "8折",
+        "週日": "7折"
+      }
+    },
+    {
+      "train_no": "407",
+      "route": "臺東 - 樹林",
+      "origin": "臺東",
+      "destination": "樹林",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "8折",
+        "週二": "7折",
+        "週三": "7折",
+        "週四": "8折",
+        "週五": "8折",
+        "週六": null,
+        "週日": "8折"
+      }
+    },
+    {
+      "train_no": "408",
+      "route": "樹林 - 臺東",
+      "origin": "樹林",
+      "destination": "臺東",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "8折",
+        "週二": "7折",
+        "週三": "8折",
+        "週四": "8折",
+        "週五": null,
+        "週六": null,
+        "週日": "7折"
+      }
+    },
+    {
+      "train_no": "410",
+      "route": "樹林 - 臺東",
+      "origin": "樹林",
+      "destination": "臺東",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "7折",
+        "週二": "8折",
+        "週三": "7折",
+        "週四": "8折",
+        "週五": null,
+        "週六": null,
+        "週日": "7折"
+      }
+    },
+    {
+      "train_no": "411",
+      "route": "新左營 - 樹林",
+      "origin": "新左營",
+      "destination": "樹林",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "8折",
+        "週二": "7折",
+        "週三": "7折",
+        "週四": "7折",
+        "週五": "8折",
+        "週六": null,
+        "週日": "8折"
+      }
+    },
+    {
+      "train_no": "415",
+      "route": "新左營 - 樹林",
+      "origin": "新左營",
+      "destination": "樹林",
+      "train_type": "3000",
+      "discounts": {
+        "週一": null,
+        "週二": "8折",
+        "週三": "8折",
+        "週四": "8折",
+        "週五": null,
+        "週六": null,
+        "週日": null
+      }
+    },
+    {
+      "train_no": "416",
+      "route": "樹林 - 臺東",
+      "origin": "樹林",
+      "destination": "臺東",
+      "train_type": "普悠瑪",
+      "discounts": {
+        "週一": null,
+        "週二": null,
+        "週三": null,
+        "週四": null,
+        "週五": null,
+        "週六": null,
+        "週日": "7折"
+      }
+    },
+    {
+      "train_no": "418",
+      "route": "樹林 - 臺東",
+      "origin": "樹林",
+      "destination": "臺東",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "7折",
+        "週二": null,
+        "週三": null,
+        "週四": null,
+        "週五": null,
+        "週六": null,
+        "週日": null
+      }
+    },
+    {
+      "train_no": "419",
+      "route": "臺東 - 樹林",
+      "origin": "臺東",
+      "destination": "樹林",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "8折",
+        "週二": "7折",
+        "週三": "7折",
+        "週四": "8折",
+        "週五": null,
+        "週六": "8折",
+        "週日": null
+      }
+    },
+    {
+      "train_no": "420",
+      "route": "樹林 - 臺東",
+      "origin": "樹林",
+      "destination": "臺東",
+      "train_type": "普悠瑪",
+      "discounts": {
+        "週一": "7折",
+        "週二": "7折",
+        "週三": "7折",
+        "週四": "7折",
+        "週五": "8折",
+        "週六": "8折",
+        "週日": "7折"
+      }
+    },
+    {
+      "train_no": "421",
+      "route": "臺東 - 樹林",
+      "origin": "臺東",
+      "destination": "樹林",
+      "train_type": "3000",
+      "discounts": {
+        "週一": null,
+        "週二": "8折",
+        "週三": "8折",
+        "週四": null,
+        "週五": null,
+        "週六": null,
+        "週日": null
+      }
+    },
+    {
+      "train_no": "425",
+      "route": "臺東 - 樹林",
+      "origin": "臺東",
+      "destination": "樹林",
+      "train_type": "普悠瑪",
+      "discounts": {
+        "週一": null,
+        "週二": null,
+        "週三": null,
+        "週四": null,
+        "週五": null,
+        "週六": "7折",
+        "週日": null
+      }
+    },
+    {
+      "train_no": "426",
+      "route": "樹林 - 臺東",
+      "origin": "樹林",
+      "destination": "臺東",
+      "train_type": "3000",
+      "discounts": {
+        "週一": null,
+        "週二": "8折",
+        "週三": "8折",
+        "週四": "8折",
+        "週五": null,
+        "週六": null,
+        "週日": null
+      }
+    },
+    {
+      "train_no": "427",
+      "route": "臺東 - 樹林",
+      "origin": "臺東",
+      "destination": "樹林",
+      "train_type": "3000",
+      "discounts": {
+        "週一": null,
+        "週二": null,
+        "週三": null,
+        "週四": null,
+        "週五": "7折",
+        "週六": null,
+        "週日": null
+      }
+    },
+    {
+      "train_no": "428",
+      "route": "樹林 - 新左營",
+      "origin": "樹林",
+      "destination": "新左營",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "8折",
+        "週二": "7折",
+        "週三": "7折",
+        "週四": "8折",
+        "週五": null,
+        "週六": "8折",
+        "週日": null
+      }
+    },
+    {
+      "train_no": "431",
+      "route": "新左營 - 樹林",
+      "origin": "新左營",
+      "destination": "樹林",
+      "train_type": "3000",
+      "discounts": {
+        "週一": null,
+        "週二": "8折",
+        "週三": "8折",
+        "週四": null,
+        "週五": null,
+        "週六": null,
+        "週日": null
+      }
+    },
+    {
+      "train_no": "432",
+      "route": "樹林 - 新左營",
+      "origin": "樹林",
+      "destination": "新左營",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "7折",
+        "週二": "7折",
+        "週三": "7折",
+        "週四": "7折",
+        "週五": null,
+        "週六": "8折",
+        "週日": null
+      }
+    },
+    {
+      "train_no": "434",
+      "route": "樹林 - 新左營",
+      "origin": "樹林",
+      "destination": "新左營",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "7折",
+        "週二": "7折",
+        "週三": "7折",
+        "週四": "7折",
+        "週五": null,
+        "週六": "7折",
+        "週日": null
+      }
+    },
+    {
+      "train_no": "436",
+      "route": "樹林 - 臺東",
+      "origin": "樹林",
+      "destination": "臺東",
+      "train_type": "3000",
+      "discounts": {
+        "週一": null,
+        "週二": null,
+        "週三": null,
+        "週四": null,
+        "週五": "8折",
+        "週六": "5折",
+        "週日": "8折"
+      }
+    },
+    {
+      "train_no": "438",
+      "route": "樹林 - 臺東",
+      "origin": "樹林",
+      "destination": "臺東",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "7折",
+        "週二": "7折",
+        "週三": "7折",
+        "週四": "8折",
+        "週五": null,
+        "週六": "7折",
+        "週日": null
+      }
+    },
+    {
+      "train_no": "439",
+      "route": "臺東 - 樹林",
+      "origin": "臺東",
+      "destination": "樹林",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "7折",
+        "週二": "7折",
+        "週三": "7折",
+        "週四": "7折",
+        "週五": "7折",
+        "週六": "7折",
+        "週日": null
+      }
+    },
+    {
+      "train_no": "441",
+      "route": "新左營 - 樹林",
+      "origin": "新左營",
+      "destination": "樹林",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "8折",
+        "週二": "7折",
+        "週三": "7折",
+        "週四": "8折",
+        "週五": "8折",
+        "週六": "8折",
+        "週日": null
+      }
+    },
+    {
+      "train_no": "442",
+      "route": "樹林 - 臺東",
+      "origin": "樹林",
+      "destination": "臺東",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "7折",
+        "週二": "7折",
+        "週三": "7折",
+        "週四": "7折",
+        "週五": null,
+        "週六": "7折",
+        "週日": null
+      }
+    },
+    {
+      "train_no": "443",
+      "route": "新左營 - 樹林",
+      "origin": "新左營",
+      "destination": "樹林",
+      "train_type": "普悠瑪",
+      "discounts": {
+        "週一": null,
+        "週二": null,
+        "週三": null,
+        "週四": null,
+        "週五": null,
+        "週六": null,
+        "週日": "8折"
+      }
+    },
+    {
+      "train_no": "445",
+      "route": "新左營 - 樹林",
+      "origin": "新左營",
+      "destination": "樹林",
+      "train_type": "3000",
+      "discounts": {
+        "週一": "5折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "5折",
+        "週五": "5折",
+        "週六": "5折",
+        "週日": "8折"
+      }
+    },
+    {
+      "train_no": "447",
+      "route": "臺東 - 樹林",
+      "origin": "臺東",
+      "destination": "樹林",
+      "train_type": "普悠瑪",
+      "discounts": {
+        "週一": "5折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "5折",
+        "週五": "5折",
+        "週六": "5折",
+        "週日": "7折"
+      }
+    },
+    {
+      "train_no": "448",
+      "route": "樹林 - 臺東",
+      "origin": "樹林",
+      "destination": "臺東",
+      "train_type": "普悠瑪",
+      "discounts": {
+        "週一": "7折",
+        "週二": "7折",
+        "週三": "7折",
+        "週四": "8折",
+        "週五": null,
+        "週六": "8折",
+        "週日": null
+      }
+    },
+    {
+      "train_no": "452",
+      "route": "樹林 - 新左營",
+      "origin": "樹林",
+      "destination": "新左營",
+      "train_type": "普悠瑪",
+      "discounts": {
+        "週一": null,
+        "週二": null,
+        "週三": null,
+        "週四": null,
+        "週五": "7折",
+        "週六": null,
+        "週日": null
+      }
+    },
+    {
+      "train_no": "501",
+      "route": "彰化 - 潮州",
+      "origin": "彰化",
+      "destination": "潮州",
+      "train_type": "莒光",
+      "discounts": {
+        "週一": "5折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "5折",
+        "週五": "5折",
+        "週六": "5折",
+        "週日": "5折"
+      }
+    },
+    {
+      "train_no": "503",
+      "route": "新左營 - 潮州",
+      "origin": "新左營",
+      "destination": "潮州",
+      "train_type": "莒光",
+      "discounts": {
+        "週一": "5折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "5折",
+        "週五": "5折",
+        "週六": "5折",
+        "週日": "5折"
+      }
+    },
+    {
+      "train_no": "554",
+      "route": "潮州 - 花蓮",
+      "origin": "潮州",
+      "destination": "花蓮",
+      "train_type": "莒光",
+      "discounts": {
+        "週一": "5折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "5折",
+        "週五": "5折",
+        "週六": "5折",
+        "週日": "7折"
+      }
+    },
+    {
+      "train_no": "602",
+      "route": "花蓮 - 臺東",
+      "origin": "花蓮",
+      "destination": "臺東",
+      "train_type": "莒光",
+      "discounts": {
+        "週一": "5折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "5折",
+        "週五": "5折",
+        "週六": "5折",
+        "週日": "5折"
+      }
+    },
+    {
+      "train_no": "653",
+      "route": "臺東 - 彰化",
+      "origin": "臺東",
+      "destination": "彰化",
+      "train_type": "莒光",
+      "discounts": {
+        "週一": "5折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "5折",
+        "週五": "5折",
+        "週六": "5折",
+        "週日": "7折"
+      }
+    },
+    {
+      "train_no": "708",
+      "route": "臺東 - 新左營",
+      "origin": "臺東",
+      "destination": "新左營",
+      "train_type": "莒光",
+      "discounts": {
+        "週一": "5折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "5折",
+        "週五": "5折",
+        "週六": "5折",
+        "週日": "7折"
+      }
+    },
+    {
+      "train_no": "727",
+      "route": "潮州 - 臺東",
+      "origin": "潮州",
+      "destination": "臺東",
+      "train_type": "莒光",
+      "discounts": {
+        "週一": "5折",
+        "週二": "5折",
+        "週三": "5折",
+        "週四": "5折",
+        "週五": "5折",
+        "週六": "5折",
+        "週日": "5折"
+      }
+    }
+  ]
+}

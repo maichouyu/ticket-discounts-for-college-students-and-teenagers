@@ -1,0 +1,1395 @@
+{
+  "title": "臺鐵公司營業里程表",
+  "total_lines": 15,
+  "lines": [
+    {
+      "line": "縱貫線",
+      "reference": "自基隆起",
+      "origin": "基隆",
+      "stations": [
+        {
+          "station": "三坑",
+          "km": 1.5,
+          "is_major_station": false
+        },
+        {
+          "station": "八堵",
+          "km": 3.9,
+          "is_major_station": false
+        },
+        {
+          "station": "七堵",
+          "km": 6.2,
+          "is_major_station": true
+        },
+        {
+          "station": "百福",
+          "km": 8.9,
+          "is_major_station": false
+        },
+        {
+          "station": "五堵",
+          "km": 11.9,
+          "is_major_station": false
+        },
+        {
+          "station": "汐止",
+          "km": 13.3,
+          "is_major_station": false
+        },
+        {
+          "station": "汐科",
+          "km": 14.6,
+          "is_major_station": false
+        },
+        {
+          "station": "南港",
+          "km": 19.3,
+          "is_major_station": true
+        },
+        {
+          "station": "松山",
+          "km": 22.1,
+          "is_major_station": true
+        },
+        {
+          "station": "臺北",
+          "km": 28.5,
+          "is_major_station": true
+        },
+        {
+          "station": "萬華",
+          "km": 31.3,
+          "is_major_station": true
+        },
+        {
+          "station": "板橋",
+          "km": 35.7,
+          "is_major_station": true
+        },
+        {
+          "station": "浮洲",
+          "km": 38.1,
+          "is_major_station": false
+        },
+        {
+          "station": "樹林",
+          "km": 41.1,
+          "is_major_station": true
+        },
+        {
+          "station": "南樹林",
+          "km": 43.1,
+          "is_major_station": false
+        },
+        {
+          "station": "山佳",
+          "km": 45.0,
+          "is_major_station": false
+        },
+        {
+          "station": "鶯歌",
+          "km": 49.4,
+          "is_major_station": false
+        },
+        {
+          "station": "鳳鳴",
+          "km": 54.4,
+          "is_major_station": false
+        },
+        {
+          "station": "桃園",
+          "km": 57.6,
+          "is_major_station": true
+        },
+        {
+          "station": "內壢",
+          "km": 63.5,
+          "is_major_station": false
+        },
+        {
+          "station": "中壢",
+          "km": 67.5,
+          "is_major_station": true
+        },
+        {
+          "station": "埔心",
+          "km": 73.3,
+          "is_major_station": false
+        },
+        {
+          "station": "楊梅",
+          "km": 77.3,
+          "is_major_station": false
+        },
+        {
+          "station": "富岡",
+          "km": 84.1,
+          "is_major_station": false
+        },
+        {
+          "station": "新富",
+          "km": 85.8,
+          "is_major_station": false
+        },
+        {
+          "station": "北湖",
+          "km": 87.3,
+          "is_major_station": false
+        },
+        {
+          "station": "湖口",
+          "km": 89.8,
+          "is_major_station": false
+        },
+        {
+          "station": "新豐",
+          "km": 96.0,
+          "is_major_station": false
+        },
+        {
+          "station": "竹北",
+          "km": 100.8,
+          "is_major_station": false
+        },
+        {
+          "station": "北新竹",
+          "km": 105.2,
+          "is_major_station": false
+        },
+        {
+          "station": "新竹",
+          "km": 106.6,
+          "is_major_station": true
+        },
+        {
+          "station": "三姓橋",
+          "km": 111.4,
+          "is_major_station": false
+        },
+        {
+          "station": "香山",
+          "km": 114.6,
+          "is_major_station": false
+        },
+        {
+          "station": "崎頂",
+          "km": 120.8,
+          "is_major_station": false
+        },
+        {
+          "station": "竹南",
+          "km": 125.3,
+          "is_major_station": true
+        },
+        {
+          "station": "造橋",
+          "km": 130.7,
+          "is_major_station": false
+        },
+        {
+          "station": "豐富",
+          "km": 136.6,
+          "is_major_station": false
+        },
+        {
+          "station": "苗栗",
+          "km": 140.6,
+          "is_major_station": true
+        },
+        {
+          "station": "南勢",
+          "km": 147.2,
+          "is_major_station": false
+        },
+        {
+          "station": "銅鑼",
+          "km": 151.4,
+          "is_major_station": false
+        },
+        {
+          "station": "三義",
+          "km": 158.8,
+          "is_major_station": false
+        },
+        {
+          "station": "泰安",
+          "km": 169.7,
+          "is_major_station": false
+        },
+        {
+          "station": "后里",
+          "km": 172.3,
+          "is_major_station": false
+        },
+        {
+          "station": "豐原",
+          "km": 179.0,
+          "is_major_station": true
+        },
+        {
+          "station": "栗林",
+          "km": 181.6,
+          "is_major_station": false
+        },
+        {
+          "station": "潭子",
+          "km": 184.1,
+          "is_major_station": false
+        },
+        {
+          "station": "頭家厝",
+          "km": 186.0,
+          "is_major_station": false
+        },
+        {
+          "station": "松竹",
+          "km": 187.7,
+          "is_major_station": false
+        },
+        {
+          "station": "太原",
+          "km": 189.5,
+          "is_major_station": false
+        },
+        {
+          "station": "精武",
+          "km": 191.2,
+          "is_major_station": false
+        },
+        {
+          "station": "臺中",
+          "km": 193.1,
+          "is_major_station": true
+        },
+        {
+          "station": "五權",
+          "km": 195.3,
+          "is_major_station": false
+        },
+        {
+          "station": "大慶",
+          "km": 197.4,
+          "is_major_station": false
+        },
+        {
+          "station": "烏日",
+          "km": 200.5,
+          "is_major_station": false
+        },
+        {
+          "station": "新烏日",
+          "km": 201.4,
+          "is_major_station": false
+        },
+        {
+          "station": "成功",
+          "km": 203.8,
+          "is_major_station": false
+        },
+        {
+          "station": "彰化",
+          "km": 210.9,
+          "is_major_station": true
+        },
+        {
+          "station": "花壇",
+          "km": 217.5,
+          "is_major_station": false
+        },
+        {
+          "station": "大村",
+          "km": 222.1,
+          "is_major_station": false
+        },
+        {
+          "station": "員林",
+          "km": 225.6,
+          "is_major_station": true
+        },
+        {
+          "station": "永靖",
+          "km": 229.1,
+          "is_major_station": false
+        },
+        {
+          "station": "社頭",
+          "km": 232.8,
+          "is_major_station": false
+        },
+        {
+          "station": "田中",
+          "km": 237.1,
+          "is_major_station": false
+        },
+        {
+          "station": "二水",
+          "km": 242.9,
+          "is_major_station": false
+        },
+        {
+          "station": "林內",
+          "km": 251.0,
+          "is_major_station": false
+        },
+        {
+          "station": "石榴",
+          "km": 255.8,
+          "is_major_station": false
+        },
+        {
+          "station": "斗六",
+          "km": 260.6,
+          "is_major_station": true
+        },
+        {
+          "station": "斗南",
+          "km": 268.2,
+          "is_major_station": false
+        },
+        {
+          "station": "石龜",
+          "km": 272.1,
+          "is_major_station": false
+        },
+        {
+          "station": "大林",
+          "km": 276.7,
+          "is_major_station": false
+        },
+        {
+          "station": "民雄",
+          "km": 282.5,
+          "is_major_station": false
+        },
+        {
+          "station": "嘉北",
+          "km": 289.2,
+          "is_major_station": false
+        },
+        {
+          "station": "嘉義",
+          "km": 291.8,
+          "is_major_station": true
+        },
+        {
+          "station": "水上",
+          "km": 298.4,
+          "is_major_station": false
+        },
+        {
+          "station": "南靖",
+          "km": 301.0,
+          "is_major_station": false
+        },
+        {
+          "station": "後壁",
+          "km": 307.0,
+          "is_major_station": false
+        },
+        {
+          "station": "新營",
+          "km": 314.7,
+          "is_major_station": true
+        },
+        {
+          "station": "柳營",
+          "km": 318.0,
+          "is_major_station": false
+        },
+        {
+          "station": "林鳳營",
+          "km": 321.9,
+          "is_major_station": false
+        },
+        {
+          "station": "隆田",
+          "km": 327.4,
+          "is_major_station": false
+        },
+        {
+          "station": "拔林",
+          "km": 329.6,
+          "is_major_station": false
+        },
+        {
+          "station": "善化",
+          "km": 334.2,
+          "is_major_station": false
+        },
+        {
+          "station": "南科",
+          "km": 337.1,
+          "is_major_station": false
+        },
+        {
+          "station": "新市",
+          "km": 341.8,
+          "is_major_station": false
+        },
+        {
+          "station": "永康",
+          "km": 346.8,
+          "is_major_station": false
+        },
+        {
+          "station": "大橋",
+          "km": 350.5,
+          "is_major_station": false
+        },
+        {
+          "station": "臺南",
+          "km": 353.2,
+          "is_major_station": true
+        },
+        {
+          "station": "保安",
+          "km": 360.8,
+          "is_major_station": false
+        },
+        {
+          "station": "仁德",
+          "km": 362.2,
+          "is_major_station": false
+        },
+        {
+          "station": "中洲",
+          "km": 364.7,
+          "is_major_station": false
+        },
+        {
+          "station": "大湖",
+          "km": 367.6,
+          "is_major_station": false
+        },
+        {
+          "station": "路竹",
+          "km": 370.6,
+          "is_major_station": false
+        },
+        {
+          "station": "岡山",
+          "km": 378.4,
+          "is_major_station": true
+        },
+        {
+          "station": "橋頭",
+          "km": 382.0,
+          "is_major_station": false
+        },
+        {
+          "station": "楠梓",
+          "km": 386.2,
+          "is_major_station": false
+        },
+        {
+          "station": "新左營",
+          "km": 391.3,
+          "is_major_station": true
+        },
+        {
+          "station": "左營",
+          "km": 393.3,
+          "is_major_station": false
+        },
+        {
+          "station": "內惟",
+          "km": 394.4,
+          "is_major_station": false
+        },
+        {
+          "station": "美術館",
+          "km": 396.1,
+          "is_major_station": false
+        },
+        {
+          "station": "鼓山",
+          "km": 397.3,
+          "is_major_station": false
+        },
+        {
+          "station": "三塊厝",
+          "km": 399.0,
+          "is_major_station": false
+        },
+        {
+          "station": "高雄",
+          "km": 399.9,
+          "is_major_station": true
+        }
+      ]
+    },
+    {
+      "line": "縱貫線-海線",
+      "reference": "自竹南起",
+      "stations": [
+        {
+          "station": "談文",
+          "km": 4.5,
+          "is_major_station": false
+        },
+        {
+          "station": "大山",
+          "km": 11.3,
+          "is_major_station": false
+        },
+        {
+          "station": "後龍",
+          "km": 15.0,
+          "is_major_station": false
+        },
+        {
+          "station": "龍港",
+          "km": 18.6,
+          "is_major_station": false
+        },
+        {
+          "station": "白沙屯",
+          "km": 26.7,
+          "is_major_station": false
+        },
+        {
+          "station": "新埔",
+          "km": 29.8,
+          "is_major_station": false
+        },
+        {
+          "station": "通霄",
+          "km": 35.6,
+          "is_major_station": false
+        },
+        {
+          "station": "苑裡",
+          "km": 41.7,
+          "is_major_station": false
+        },
+        {
+          "station": "日南",
+          "km": 49.4,
+          "is_major_station": false
+        },
+        {
+          "station": "大甲",
+          "km": 54.1,
+          "is_major_station": false
+        },
+        {
+          "station": "臺中港",
+          "km": 59.3,
+          "is_major_station": false
+        },
+        {
+          "station": "清水",
+          "km": 65.3,
+          "is_major_station": false
+        },
+        {
+          "station": "沙鹿",
+          "km": 68.5,
+          "is_major_station": false
+        },
+        {
+          "station": "龍井",
+          "km": 73.1,
+          "is_major_station": false
+        },
+        {
+          "station": "大肚",
+          "km": 78.1,
+          "is_major_station": false
+        },
+        {
+          "station": "追分",
+          "km": 83.1,
+          "is_major_station": false
+        },
+        {
+          "station": "彰化",
+          "km": 90.3,
+          "is_major_station": true
+        }
+      ]
+    },
+    {
+      "line": "宜蘭線",
+      "reference": "自八堵起",
+      "origin": "八堵",
+      "stations": [
+        {
+          "station": "暖暖",
+          "km": 1.6,
+          "is_major_station": false
+        },
+        {
+          "station": "四腳亭",
+          "km": 3.9,
+          "is_major_station": false
+        },
+        {
+          "station": "瑞芳",
+          "km": 8.9,
+          "is_major_station": true
+        },
+        {
+          "station": "猴硐",
+          "km": 13.5,
+          "is_major_station": false
+        },
+        {
+          "station": "三貂嶺",
+          "km": 16.0,
+          "is_major_station": false
+        },
+        {
+          "station": "牡丹",
+          "km": 19.5,
+          "is_major_station": false
+        },
+        {
+          "station": "雙溪",
+          "km": 22.9,
+          "is_major_station": false
+        },
+        {
+          "station": "貢寮",
+          "km": 28.2,
+          "is_major_station": false
+        },
+        {
+          "station": "福隆",
+          "km": 32.0,
+          "is_major_station": false
+        },
+        {
+          "station": "石城",
+          "km": 37.4,
+          "is_major_station": false
+        },
+        {
+          "station": "大里",
+          "km": 40.1,
+          "is_major_station": false
+        },
+        {
+          "station": "大溪",
+          "km": 44.8,
+          "is_major_station": false
+        },
+        {
+          "station": "龜山",
+          "km": 49.4,
+          "is_major_station": false
+        },
+        {
+          "station": "外澳",
+          "km": 52.9,
+          "is_major_station": false
+        },
+        {
+          "station": "頭城",
+          "km": 56.6,
+          "is_major_station": false
+        },
+        {
+          "station": "頂埔",
+          "km": 58.8,
+          "is_major_station": false
+        },
+        {
+          "station": "礁溪",
+          "km": 62.9,
+          "is_major_station": false
+        },
+        {
+          "station": "四城",
+          "km": 67.6,
+          "is_major_station": false
+        },
+        {
+          "station": "宜蘭",
+          "km": 71.3,
+          "is_major_station": true
+        },
+        {
+          "station": "二結",
+          "km": 77.1,
+          "is_major_station": false
+        },
+        {
+          "station": "中里",
+          "km": 78.3,
+          "is_major_station": false
+        },
+        {
+          "station": "羅東",
+          "km": 80.1,
+          "is_major_station": false
+        },
+        {
+          "station": "冬山",
+          "km": 85.1,
+          "is_major_station": false
+        },
+        {
+          "station": "新馬",
+          "km": 89.3,
+          "is_major_station": false
+        },
+        {
+          "station": "蘇澳新",
+          "km": 90.2,
+          "is_major_station": true
+        }
+      ]
+    },
+    {
+      "line": "北迴線",
+      "reference": "自蘇澳新",
+      "origin": "蘇澳新",
+      "stations": [
+        {
+          "station": "永樂",
+          "km": 5.2,
+          "is_major_station": false
+        },
+        {
+          "station": "東澳",
+          "km": 10.9,
+          "is_major_station": false
+        },
+        {
+          "station": "南澳",
+          "km": 18.9,
+          "is_major_station": false
+        },
+        {
+          "station": "武塔",
+          "km": 22.6,
+          "is_major_station": false
+        },
+        {
+          "station": "漢本",
+          "km": 35.5,
+          "is_major_station": false
+        },
+        {
+          "station": "和平",
+          "km": 39.9,
+          "is_major_station": false
+        },
+        {
+          "station": "和仁",
+          "km": 47.8,
+          "is_major_station": false
+        },
+        {
+          "station": "崇德",
+          "km": 57.8,
+          "is_major_station": false
+        },
+        {
+          "station": "新城",
+          "km": 63.1,
+          "is_major_station": false
+        },
+        {
+          "station": "景美",
+          "km": 68.4,
+          "is_major_station": false
+        },
+        {
+          "station": "北埔",
+          "km": 74.9,
+          "is_major_station": false
+        },
+        {
+          "station": "花蓮",
+          "km": 79.5,
+          "is_major_station": true
+        }
+      ]
+    },
+    {
+      "line": "臺東線",
+      "reference": "自花蓮起",
+      "origin": "花蓮",
+      "stations": [
+        {
+          "station": "吉安",
+          "km": 3.5,
+          "is_major_station": false
+        },
+        {
+          "station": "志學",
+          "km": 12.3,
+          "is_major_station": false
+        },
+        {
+          "station": "平和",
+          "km": 15.3,
+          "is_major_station": false
+        },
+        {
+          "station": "壽豐",
+          "km": 17.1,
+          "is_major_station": false
+        },
+        {
+          "station": "豐田",
+          "km": 19.9,
+          "is_major_station": false
+        },
+        {
+          "station": "林榮新光",
+          "km": 26.1,
+          "is_major_station": false
+        },
+        {
+          "station": "南平",
+          "km": 28.3,
+          "is_major_station": false
+        },
+        {
+          "station": "鳳林",
+          "km": 32.5,
+          "is_major_station": false
+        },
+        {
+          "station": "萬榮",
+          "km": 37.4,
+          "is_major_station": false
+        },
+        {
+          "station": "光復",
+          "km": 43.0,
+          "is_major_station": false
+        },
+        {
+          "station": "大富",
+          "km": 50.5,
+          "is_major_station": false
+        },
+        {
+          "station": "富源",
+          "km": 53.7,
+          "is_major_station": false
+        },
+        {
+          "station": "瑞穗",
+          "km": 62.8,
+          "is_major_station": false
+        },
+        {
+          "station": "三民",
+          "km": 72.2,
+          "is_major_station": false
+        },
+        {
+          "station": "玉里",
+          "km": 83.0,
+          "is_major_station": true
+        },
+        {
+          "station": "東里",
+          "km": 89.8,
+          "is_major_station": false
+        },
+        {
+          "station": "東竹",
+          "km": 95.8,
+          "is_major_station": false
+        },
+        {
+          "station": "富里",
+          "km": 101.9,
+          "is_major_station": false
+        },
+        {
+          "station": "池上",
+          "km": 108.7,
+          "is_major_station": false
+        },
+        {
+          "station": "海端",
+          "km": 114.4,
+          "is_major_station": false
+        },
+        {
+          "station": "關山",
+          "km": 120.9,
+          "is_major_station": false
+        },
+        {
+          "station": "瑞和",
+          "km": 128.4,
+          "is_major_station": false
+        },
+        {
+          "station": "瑞源",
+          "km": 131.1,
+          "is_major_station": false
+        },
+        {
+          "station": "鹿野",
+          "km": 136.6,
+          "is_major_station": false
+        },
+        {
+          "station": "山里",
+          "km": 142.7,
+          "is_major_station": false
+        },
+        {
+          "station": "臺東",
+          "km": 150.9,
+          "is_major_station": true
+        }
+      ]
+    },
+    {
+      "line": "蘇澳新-蘇澳",
+      "reference": [
+        "自蘇澳新起",
+        "自八堵起"
+      ],
+      "stations": [
+        {
+          "station": "蘇澳新",
+          "mileages": {
+            "自蘇澳新起": 0.0,
+            "自八堵起": 90.2
+          },
+          "is_major_station": true
+        },
+        {
+          "station": "蘇澳",
+          "mileages": {
+            "自蘇澳新起": 3.3,
+            "自八堵起": 93.5
+          },
+          "is_major_station": false
+        }
+      ]
+    },
+    {
+      "line": "屏東線",
+      "reference": "自高雄起",
+      "stations": [
+        {
+          "station": "民族",
+          "km": 1.3,
+          "is_major_station": false
+        },
+        {
+          "station": "科工館",
+          "km": 2.4,
+          "is_major_station": false
+        },
+        {
+          "station": "正義",
+          "km": 4.2,
+          "is_major_station": false
+        },
+        {
+          "station": "鳳山",
+          "km": 5.5,
+          "is_major_station": false
+        },
+        {
+          "station": "後庄",
+          "km": 9.4,
+          "is_major_station": false
+        },
+        {
+          "station": "九曲堂",
+          "km": 13.6,
+          "is_major_station": false
+        },
+        {
+          "station": "六塊厝",
+          "km": 18.6,
+          "is_major_station": false
+        },
+        {
+          "station": "屏東",
+          "km": 20.9,
+          "is_major_station": true
+        },
+        {
+          "station": "歸來",
+          "km": 23.5,
+          "is_major_station": false
+        },
+        {
+          "station": "麟洛",
+          "km": 25.8,
+          "is_major_station": false
+        },
+        {
+          "station": "西勢",
+          "km": 28.2,
+          "is_major_station": false
+        },
+        {
+          "station": "竹田",
+          "km": 31.9,
+          "is_major_station": false
+        },
+        {
+          "station": "潮州",
+          "km": 35.9,
+          "is_major_station": true
+        },
+        {
+          "station": "崁頂",
+          "km": 40.8,
+          "is_major_station": false
+        },
+        {
+          "station": "南州",
+          "km": 43.2,
+          "is_major_station": false
+        },
+        {
+          "station": "鎮安",
+          "km": 47.0,
+          "is_major_station": false
+        },
+        {
+          "station": "林邊",
+          "km": 50.1,
+          "is_major_station": false
+        },
+        {
+          "station": "佳冬",
+          "km": 54.0,
+          "is_major_station": false
+        },
+        {
+          "station": "東海",
+          "km": 57.1,
+          "is_major_station": false
+        },
+        {
+          "station": "枋寮",
+          "km": 61.2,
+          "is_major_station": false
+        }
+      ]
+    },
+    {
+      "line": "南迴線",
+      "reference": "自枋寮起",
+      "stations": [
+        {
+          "station": "加祿",
+          "km": 5.3,
+          "is_major_station": false
+        },
+        {
+          "station": "內獅",
+          "km": 8.8,
+          "is_major_station": false
+        },
+        {
+          "station": "枋山",
+          "km": 13.6,
+          "is_major_station": false
+        },
+        {
+          "station": "大武",
+          "km": 43.8,
+          "is_major_station": false
+        },
+        {
+          "station": "瀧溪",
+          "km": 55.5,
+          "is_major_station": false
+        },
+        {
+          "station": "金崙",
+          "km": 63.9,
+          "is_major_station": false
+        },
+        {
+          "station": "太麻里",
+          "km": 74.8,
+          "is_major_station": false
+        },
+        {
+          "station": "知本",
+          "km": 86.5,
+          "is_major_station": false
+        },
+        {
+          "station": "康樂",
+          "km": 93.6,
+          "is_major_station": false
+        },
+        {
+          "station": "臺東",
+          "km": 98.1,
+          "is_major_station": true
+        }
+      ]
+    },
+    {
+      "line": "平溪線",
+      "reference": "自三貂嶺起",
+      "stations": [
+        {
+          "station": "大華",
+          "km": 3.6,
+          "is_major_station": false
+        },
+        {
+          "station": "十分",
+          "km": 6.4,
+          "is_major_station": false
+        },
+        {
+          "station": "望古",
+          "km": 8.1,
+          "is_major_station": false
+        },
+        {
+          "station": "嶺腳",
+          "km": 10.2,
+          "is_major_station": false
+        },
+        {
+          "station": "平溪",
+          "km": 11.2,
+          "is_major_station": false
+        },
+        {
+          "station": "菁桐",
+          "km": 12.9,
+          "is_major_station": false
+        }
+      ]
+    },
+    {
+      "line": "內灣線",
+      "reference": [
+        "自新竹起",
+        "自北新竹起"
+      ],
+      "stations": [
+        {
+          "station": "新竹",
+          "mileages": {
+            "自新竹起": 0.0,
+            "自北新竹起": null
+          },
+          "is_major_station": true
+        },
+        {
+          "station": "北新竹",
+          "mileages": {
+            "自新竹起": 1.4,
+            "自北新竹起": 0.0
+          },
+          "is_major_station": false
+        },
+        {
+          "station": "千甲",
+          "mileages": {
+            "自新竹起": 3.6,
+            "自北新竹起": 2.2
+          },
+          "is_major_station": false
+        },
+        {
+          "station": "新莊",
+          "mileages": {
+            "自新竹起": 6.6,
+            "自北新竹起": 5.2
+          },
+          "is_major_station": false
+        },
+        {
+          "station": "竹中",
+          "mileages": {
+            "自新竹起": 7.9,
+            "自北新竹起": 6.5
+          },
+          "is_major_station": false
+        },
+        {
+          "station": "上員",
+          "mileages": {
+            "自新竹起": 10.6,
+            "自北新竹起": 9.2
+          },
+          "is_major_station": false
+        },
+        {
+          "station": "榮華",
+          "mileages": {
+            "自新竹起": 15.0,
+            "自北新竹起": 13.6
+          },
+          "is_major_station": false
+        },
+        {
+          "station": "竹東",
+          "mileages": {
+            "自新竹起": 16.6,
+            "自北新竹起": 15.2
+          },
+          "is_major_station": false
+        },
+        {
+          "station": "橫山",
+          "mileages": {
+            "自新竹起": 20.1,
+            "自北新竹起": 18.7
+          },
+          "is_major_station": false
+        },
+        {
+          "station": "九讚頭",
+          "mileages": {
+            "自新竹起": 22.1,
+            "自北新竹起": 20.7
+          },
+          "is_major_station": false
+        },
+        {
+          "station": "合興",
+          "mileages": {
+            "自新竹起": 24.3,
+            "自北新竹起": 22.9
+          },
+          "is_major_station": false
+        },
+        {
+          "station": "富貴",
+          "mileages": {
+            "自新竹起": 25.7,
+            "自北新竹起": 24.3
+          },
+          "is_major_station": false
+        },
+        {
+          "station": "內灣",
+          "mileages": {
+            "自新竹起": 27.9,
+            "自北新竹起": 26.5
+          },
+          "is_major_station": false
+        }
+      ]
+    },
+    {
+      "line": "集集線",
+      "reference": "自二水起",
+      "stations": [
+        {
+          "station": "源泉",
+          "km": 3.0,
+          "is_major_station": false
+        },
+        {
+          "station": "濁水",
+          "km": 10.8,
+          "is_major_station": false
+        },
+        {
+          "station": "龍泉",
+          "km": 15.7,
+          "is_major_station": false
+        },
+        {
+          "station": "集集",
+          "km": 20.0,
+          "is_major_station": false
+        },
+        {
+          "station": "水里",
+          "km": 27.4,
+          "is_major_station": false
+        },
+        {
+          "station": "車埕",
+          "km": 29.6,
+          "is_major_station": false
+        }
+      ]
+    },
+    {
+      "line": "成追線",
+      "reference": "自成功起",
+      "stations": [
+        {
+          "station": "追分",
+          "km": 2.2,
+          "is_major_station": false
+        }
+      ]
+    },
+    {
+      "line": "沙崙線",
+      "reference": "自中洲起",
+      "stations": [
+        {
+          "station": "長榮大學",
+          "km": 2.6,
+          "is_major_station": false
+        },
+        {
+          "station": "沙崙",
+          "km": 5.7,
+          "is_major_station": false
+        }
+      ]
+    },
+    {
+      "line": "六家線",
+      "reference": [
+        "自竹中起",
+        "自新竹起",
+        "自北新竹"
+      ],
+      "stations": [
+        {
+          "station": "六家",
+          "mileages": {
+            "自竹中起": 3.1,
+            "自新竹起": 11.0,
+            "自北新竹": 9.6
+          },
+          "is_major_station": false
+        }
+      ]
+    },
+    {
+      "line": "深澳線",
+      "reference": null,
+      "stations": [
+        {
+          "station": "瑞芳",
+          "km": 0.0,
+          "is_major_station": true
+        },
+        {
+          "station": "海科館",
+          "km": 4.3,
+          "is_major_station": false
+        },
+        {
+          "station": "八斗子",
+          "km": 4.7,
+          "is_major_station": false
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "說明：1.紅色字體之站名為特等站或一等站。",
+    "2.依據本公司旅客運送契約第十一條第二項第3款，旅客自彰化以南各站往竹南以",
+    "北各站（或相反方向），行經山線或海線時，按山線里程計算。但在山線與海線",
+    "間乘車者，仍按實際里程計算。"
+  ]
+}
