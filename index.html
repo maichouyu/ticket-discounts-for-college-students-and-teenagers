@@ -174,109 +174,122 @@
       transition: transform 0.12s var(--snap-in);
     }
 
-    /* 自訂分類選站面板 */
+    /* 分類車站選擇面板（取代原生 datalist） */
     .filter-group-route { position: relative; }
     .station-picker {
-      position: absolute; top: calc(100% + 8px); left: 0; right: 0;
-      z-index: 900;
+      position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 200;
       background: var(--card-bg);
       border: 1.5px solid color-mix(in srgb, var(--accent-color) 42%, var(--border-color));
-      border-radius: 20px;
-      box-shadow: 0 14px 36px rgba(49, 46, 41, 0.14);
-      padding: 12px 14px 14px;
+      border-radius: 20px; padding: 12px 14px 14px;
+      box-shadow: 0 14px 32px rgba(49, 46, 41, 0.14), 0 2px 8px rgba(49, 46, 41, 0.06);
       display: flex; flex-direction: column; gap: 10px;
       opacity: 0; visibility: hidden; pointer-events: none;
-      transform: translateY(-6px) scale(0.98);
-      transform-origin: top center;
+      transform: translateY(-6px) scale(0.985); transform-origin: top center;
       transition:
-        opacity 0.2s ease,
-        transform 0.28s var(--spring-smooth),
-        visibility 0.2s;
+        opacity 0.18s ease,
+        transform 0.26s var(--spring-smooth),
+        visibility 0.18s;
     }
     .station-picker.is-open {
       opacity: 1; visibility: visible; pointer-events: auto;
       transform: translateY(0) scale(1);
     }
-    .picker-header {
+    .station-picker-head {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       padding-bottom: 6px; border-bottom: 1px dashed var(--border-color);
     }
-    .picker-title {
-      font-size: 0.8rem; font-weight: 800; color: var(--accent-color);
+    .station-picker-title {
+      font-size: 0.78rem; font-weight: 800; color: var(--accent-color);
       display: inline-flex; align-items: center; gap: 6px;
     }
-    .picker-title-dot {
-      width: 7px; height: 7px; border-radius: 50%; background: var(--accent-color);
+    .station-picker-sub {
+      font-size: 0.7rem; font-weight: 600; color: var(--text-hint);
     }
-    .picker-close-btn {
+    .station-picker-close {
       width: 26px; height: 26px; border-radius: 50%; border: none;
       background: var(--input-bg); color: var(--text-muted);
       font-size: 0.76rem; font-weight: 800; cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
+      display: inline-flex; align-items: center; justify-content: center;
+      user-select: none; -webkit-user-select: none;
+      touch-action: manipulation; -webkit-tap-highlight-color: transparent;
       transition: background 0.18s ease, color 0.18s ease, transform 0.2s var(--spring-bouncy);
     }
     @media (hover: hover) and (pointer: fine) {
-      .picker-close-btn:hover { background: var(--accent-color); color: #181613; }
+      .station-picker-close:hover { background: var(--accent-color); color: #181613; }
     }
-    .picker-close-btn:active { transform: scale(0.88); }
+    .station-picker-close:active { transform: scale(0.88); }
 
-    .picker-tabs {
+    .station-line-tabs {
       display: flex; flex-wrap: wrap; gap: 5px;
     }
-    .picker-tab {
+    .station-line-tab {
+      display: inline-flex; align-items: center; gap: 4px;
       background: var(--input-bg); border: 1px solid transparent;
       color: var(--text-muted); padding: 5px 10px; border-radius: 10px;
       font-size: 0.74rem; font-weight: 700; cursor: pointer; white-space: nowrap;
       user-select: none; -webkit-user-select: none;
       touch-action: manipulation; -webkit-tap-highlight-color: transparent;
-      transition: background 0.18s ease, color 0.18s ease, border-radius 0.22s var(--spring-smooth), transform 0.2s var(--spring-bouncy);
+      transition:
+        background 0.2s ease, color 0.2s ease, border-color 0.2s ease,
+        border-radius 0.24s var(--spring-smooth), transform 0.28s var(--spring-bouncy);
+    }
+    .station-line-tab .tab-count {
+      font-size: 0.66rem; font-weight: 700; opacity: 0.72;
     }
     @media (hover: hover) and (pointer: fine) {
-      .picker-tab:hover { background: var(--surface-highest); color: var(--text-main); }
+      .station-line-tab:hover { background: var(--surface-highest); color: var(--text-main); }
     }
-    .picker-tab.active {
+    .station-line-tab.active {
       background: var(--accent-color); color: #181613; font-weight: 800; border-radius: 999px;
     }
-    .picker-tab:active { transform: scale(0.94); }
+    .station-line-tab.active .tab-count { opacity: 0.85; }
+    .station-line-tab:active, .station-line-tab.is-pressed {
+      transform: scale(0.93); border-radius: 8px;
+      transition: transform 0.08s var(--snap-in), border-radius 0.08s var(--snap-in);
+    }
 
-    .picker-body {
-      max-height: 290px; overflow-y: auto; overscroll-behavior: contain;
-      display: flex; flex-direction: column; gap: 12px; padding-right: 2px;
+    .station-options-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+      gap: 6px; max-height: 220px; overflow-y: auto; padding: 2px 2px 2px 0;
     }
-    .picker-section { display: flex; flex-direction: column; gap: 6px; }
-    .picker-section-title {
-      font-size: 0.74rem; font-weight: 800; color: var(--text-muted);
-      display: flex; align-items: center; gap: 6px;
+    .station-options-grid.is-search-mode {
+      grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
     }
-    .picker-section-title::before {
-      content: ''; width: 3px; height: 11px; border-radius: 999px;
-      background: var(--accent-color); flex-shrink: 0;
-    }
-    .picker-section-count { font-weight: 600; color: var(--text-hint); font-size: 0.7rem; }
-    .picker-station-grid {
-      display: flex; flex-wrap: wrap; gap: 6px;
-    }
-    .picker-station-btn {
-      background: var(--input-bg); border: 1px solid transparent;
-      color: var(--text-main); padding: 6px 11px; border-radius: 11px;
+    .station-option-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      background: var(--input-bg); border: 1.5px solid transparent;
+      color: var(--text-main); padding: 7px 8px; border-radius: 12px;
       font-size: 0.82rem; font-weight: 700; cursor: pointer; white-space: nowrap;
       user-select: none; -webkit-user-select: none;
       touch-action: manipulation; -webkit-tap-highlight-color: transparent;
-      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.2s var(--spring-bouncy);
+      transition:
+        background 0.18s ease, border-color 0.18s ease, color 0.18s ease,
+        border-radius 0.22s var(--spring-smooth), transform 0.26s var(--spring-bouncy);
+    }
+    .station-options-grid.is-search-mode .station-option-btn {
+      justify-content: space-between; padding: 7px 10px;
+    }
+    .station-option-line {
+      font-size: 0.66rem; font-weight: 700; color: var(--text-hint);
+      background: var(--card-bg); padding: 1px 6px; border-radius: 999px;
     }
     @media (hover: hover) and (pointer: fine) {
-      .picker-station-btn:hover {
-        background: var(--accent-container);
-        border-color: color-mix(in srgb, var(--accent-color) 45%, transparent);
+      .station-option-btn:hover {
+        background: var(--accent-container); border-color: color-mix(in srgb, var(--accent-color) 45%, transparent);
         color: var(--accent-on-container);
       }
     }
-    .picker-station-btn.is-current {
-      background: var(--accent-color); color: #181613; font-weight: 800; border-radius: 999px;
+    .station-option-btn.is-selected {
+      background: var(--accent-container); border-color: var(--accent-color);
+      color: var(--accent-color); font-weight: 800;
     }
-    .picker-station-btn:active { transform: scale(0.93); }
-    .picker-empty {
-      text-align: center; padding: 18px 8px; font-size: 0.82rem; color: var(--text-hint); font-weight: 600;
+    .station-option-btn:active, .station-option-btn.is-pressed {
+      transform: scale(0.93); border-radius: 8px;
+      transition: transform 0.08s var(--snap-in), border-radius 0.08s var(--snap-in);
+    }
+    .station-picker-empty {
+      grid-column: 1 / -1; text-align: center; padding: 14px 8px;
+      font-size: 0.8rem; color: var(--text-hint); font-weight: 600;
     }
 
     /* 排序方式：M3 Expressive 滑動膠囊分段選擇器 */
@@ -532,6 +545,9 @@
       .header-actions { grid-column: 1 / -1; grid-row: 3; justify-self: start; margin-top: 0; }
       .filter-panel { padding: 14px; border-radius: 20px; }
       .filter-group-sort { max-width: none; }
+      .station-picker { padding: 11px 12px 12px; border-radius: 18px; }
+      .station-options-grid { grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); max-height: 240px; }
+      .station-option-btn { font-size: 0.78rem; padding: 7px 6px; }
       .train-card { flex-direction: column; gap: 12px; padding: 15px; border-radius: 20px; }
       .train-info-sidebar {
         width: 100%; min-width: 0; border-right: none;
@@ -616,26 +632,26 @@
     <!-- 查詢與篩選面板 -->
     <section class="filter-panel">
       <div class="filter-bar">
-        <div class="filter-group filter-group-route">
-          <span class="filter-label">起迄站查詢（按 / 快速輸入）：</span>
+        <div class="filter-group filter-group-route" id="route-filter-group">
+          <span class="filter-label">起迄站查詢（按 / 快速輸入，點擊可依路線選站）：</span>
           <div class="route-inputs">
             <div class="search-input-wrap">
-              <input type="text" id="from-station" class="search-input" autocomplete="off" placeholder="出發站（如：臺北）" onfocus="openStationPicker('from-station')" onclick="openStationPicker('from-station')" oninput="onStationInput('from-station')">
+              <input type="text" id="from-station" class="search-input" autocomplete="off" placeholder="出發站（如：臺北）" onfocus="openStationPicker('from-station')" onclick="openStationPicker('from-station')" oninput="onStationInput('from-station')" onkeydown="onStationKeydown(event, 'from-station')">
               <button type="button" id="clear-from" class="search-clear-btn" onclick="clearField('from-station')" aria-label="清除出發站">✕</button>
             </div>
             <button type="button" class="swap-btn" onclick="swapStations()" title="起迄站互換" aria-label="起迄站互換">⇄</button>
             <div class="search-input-wrap">
-              <input type="text" id="to-station" class="search-input" autocomplete="off" placeholder="抵達站（如：高雄）" onfocus="openStationPicker('to-station')" onclick="openStationPicker('to-station')" oninput="onStationInput('to-station')">
+              <input type="text" id="to-station" class="search-input" autocomplete="off" placeholder="抵達站（如：高雄）" onfocus="openStationPicker('to-station')" onclick="openStationPicker('to-station')" oninput="onStationInput('to-station')" onkeydown="onStationKeydown(event, 'to-station')">
               <button type="button" id="clear-to" class="search-clear-btn" onclick="clearField('to-station')" aria-label="清除抵達站">✕</button>
             </div>
           </div>
-          <div id="station-picker" class="station-picker" role="dialog" aria-label="選擇車站">
-            <div class="picker-header">
-              <span class="picker-title"><span class="picker-title-dot" aria-hidden="true"></span><span id="picker-title-text">選擇車站</span></span>
-              <button type="button" class="picker-close-btn" onclick="closeStationPicker()" aria-label="關閉選站面板">✕</button>
+          <div class="station-picker" id="station-picker" role="dialog" aria-label="依路線選擇車站">
+            <div class="station-picker-head">
+              <span class="station-picker-title" id="station-picker-title">選擇出發站</span>
+              <button type="button" class="station-picker-close" onclick="closeStationPicker()" aria-label="關閉車站選單">✕</button>
             </div>
-            <div class="picker-tabs" id="picker-tabs" role="tablist" aria-label="路線分類"></div>
-            <div class="picker-body" id="picker-body"></div>
+            <div class="station-line-tabs" id="station-line-tabs" role="tablist" aria-label="路線分類"></div>
+            <div class="station-options-grid" id="station-options-grid"></div>
           </div>
         </div>
 
@@ -710,14 +726,15 @@
   let mergedTrains = [];
   let railGraph = new Map();
   let stationZones = { northOfZhunan: new Set(), southOfChanghua: new Set(), mountain: new Set(), coast: new Set() };
-  const STATION_CATEGORY_ORDER = [
+  const STATION_LINE_ORDER = [
     '縱貫線北段', '山線', '海線', '縱貫線南段',
-    '屏東線', '南迴線', '臺東線', '宜蘭線'
+    '屏東線', '南迴線', '臺東線', '北迴線', '宜蘭線'
   ];
   let allStationNames = [];
-  let stationCategories = [];
+  let stationGroups = new Map();
+  let stationToLine = new Map();
   let activePickerField = null;
-  let activePickerCategory = '全部';
+  let activePickerLine = STATION_LINE_ORDER[0];
 
   const todayJs = new Date().getDay();
   const TODAY_WEEKDAY = WEEKDAYS[todayJs === 0 ? 6 : todayJs - 1];
@@ -794,7 +811,7 @@
   }
 
   // ================= 統一 M3 Expressive 輕點駐留委派器 =================
-  const PRESSABLE_SELECTOR = '.sort-btn, .chip-btn, .toggle-btn, .swap-btn, .back-to-top';
+  const PRESSABLE_SELECTOR = '.sort-btn, .chip-btn, .toggle-btn, .swap-btn, .back-to-top, .station-line-tab, .station-option-btn';
   const MIN_PRESS_MS = 65;
   const pressTimers = new WeakMap();
   const pressStarts = new WeakMap();
@@ -1045,113 +1062,82 @@
       });
     }
 
-    // 僅列出優惠車次實際有停靠的車站，並依 8 大路線分類與地理順序排列
-    const catMap = new Map(STATION_CATEGORY_ORDER.map(name => [name, []]));
-    const assignedStations = new Set();
-    const lineOriginFallback = {
-      '縱貫線': '基隆', '縱貫線-海線': '竹南', '宜蘭線': '八堵', '北迴線': '蘇澳新',
-      '臺東線': '花蓮', '屏東線': '高雄', '南迴線': '枋寮', '平溪線': '三貂嶺',
-      '集集線': '二水', '成追線': '成功', '沙崙線': '中洲', '六家線': '竹中'
-    };
+    // 僅列出優惠車次實際有停靠的車站，並依 9 大路線分類與里程順序排列
+    stationGroups = new Map(STATION_LINE_ORDER.map(ln => [ln, []]));
+    stationToLine = new Map();
+    const addedStations = new Set();
 
-    const pushToCategory = (catName, stName) => {
-      if (!stName || !activeStopStations.has(stName) || assignedStations.has(stName)) return;
-      if (!catMap.has(catName)) catMap.set(catName, []);
-      catMap.get(catName).push(stName);
-      assignedStations.add(stName);
+    const pushToLine = (lineName, stName) => {
+      const st = normStation(stName);
+      if (!st || !activeStopStations.has(st) || addedStations.has(st)) return;
+      if (!stationGroups.has(lineName)) stationGroups.set(lineName, []);
+      addedStations.add(st);
+      stationGroups.get(lineName).push(st);
+      stationToLine.set(st, lineName);
     };
 
     if (mileData && Array.isArray(mileData.lines)) {
-      const getLinePoints = (ln) => {
-        const name = ln.line || '';
-        const origin = ln.origin || lineOriginFallback[name] || null;
-        const pts = [];
-        if (origin && !(ln.stations && ln.stations[0] && normStation(ln.stations[0].station) === normStation(origin))) {
-          pts.push({ station: normStation(origin), km: 0.0 });
+      const findLine = pred => mileData.lines.find(pred);
+
+      const mainLn = findLine(ln => ln.line === '縱貫線');
+      if (mainLn) {
+        const mainPts = [];
+        const origin = mainLn.origin || '基隆';
+        if (!(mainLn.stations && mainLn.stations[0] && normStation(mainLn.stations[0].station) === normStation(origin))) {
+          mainPts.push({ station: normStation(origin), km: 0.0 });
         }
-        (ln.stations || []).forEach(st => {
-          const stName = normStation(st.station);
-          let km = st.km;
-          if (km == null && st.mileages) {
-            const vals = Object.values(st.mileages).filter(v => typeof v === 'number');
+        (mainLn.stations || []).forEach(s => {
+          let km = s.km;
+          if (km == null && s.mileages) {
+            const vals = Object.values(s.mileages).filter(v => typeof v === 'number');
             if (vals.length > 0) km = vals[0];
           }
-          if (stName) pts.push({ station: stName, km });
+          if (s.station && typeof km === 'number') mainPts.push({ station: normStation(s.station), km });
         });
-        return pts;
-      };
-
-      const linesByName = new Map();
-      mileData.lines.forEach(ln => linesByName.set(ln.line || '', ln));
-
-      // 1. 縱貫線北段 / 山線 / 縱貫線南段
-      const mainLine = linesByName.get('縱貫線');
-      if (mainLine) {
-        getLinePoints(mainLine).forEach(({ station, km }) => {
-          if (typeof km === 'number') {
-            if (km <= 125.3) pushToCategory('縱貫線北段', station);
-            else if (km < 210.9) pushToCategory('山線', station);
-            else pushToCategory('縱貫線南段', station);
-          }
+        mainPts.forEach(p => {
+          if (p.km <= 125.3) pushToLine('縱貫線北段', p.station);
+          else if (p.km < 210.9) pushToLine('山線', p.station);
+          else pushToLine('縱貫線南段', p.station);
         });
       }
 
-      // 2. 海線（排除竹南、彰化）
-      const coastLine = linesByName.get('縱貫線-海線') || mileData.lines.find(l => (l.line || '').includes('海線'));
-      if (coastLine) {
-        getLinePoints(coastLine).forEach(({ station }) => pushToCategory('海線', station));
+      const coastLn = findLine(ln => (ln.line || '').includes('海線'));
+      if (coastLn) (coastLn.stations || []).forEach(s => pushToLine('海線', s.station));
+
+      const pingtungLn = findLine(ln => ln.line === '屏東線');
+      if (pingtungLn) (pingtungLn.stations || []).forEach(s => pushToLine('屏東線', s.station));
+
+      const southLinkLn = findLine(ln => ln.line === '南迴線');
+      if (southLinkLn) {
+        (southLinkLn.stations || []).forEach(s => {
+          const st = normStation(s.station);
+          if (st !== '臺東') pushToLine('南迴線', st);
+        });
       }
 
-      // 3. 屏東線（排除高雄）
-      const pingtungLine = linesByName.get('屏東線');
-      if (pingtungLine) {
-        getLinePoints(pingtungLine).forEach(({ station }) => pushToCategory('屏東線', station));
-      }
+      const taitungLn = findLine(ln => ln.line === '臺東線');
+      if (taitungLn) (taitungLn.stations || []).forEach(s => pushToLine('臺東線', s.station));
 
-      // 4. 臺東線（含花蓮～臺東）
-      const taitungLine = linesByName.get('臺東線');
-      if (taitungLine) {
-        getLinePoints(taitungLine).forEach(({ station }) => pushToCategory('臺東線', station));
-      }
+      const northLinkLn = findLine(ln => ln.line === '北迴線');
+      if (northLinkLn) (northLinkLn.stations || []).forEach(s => pushToLine('北迴線', s.station));
 
-      // 5. 南迴線（排除枋寮、臺東）
-      const southLinkLine = linesByName.get('南迴線');
-      if (southLinkLine) {
-        getLinePoints(southLinkLine).forEach(({ station }) => pushToCategory('南迴線', station));
-      }
-
-      // 6. 宜蘭線（含宜蘭線與北迴線除花蓮外之停靠站，排除八堵）
-      const yilanLine = linesByName.get('宜蘭線');
-      if (yilanLine) {
-        getLinePoints(yilanLine).forEach(({ station }) => pushToCategory('宜蘭線', station));
-      }
-      const northLinkLine = linesByName.get('北迴線');
-      if (northLinkLine) {
-        getLinePoints(northLinkLine).forEach(({ station }) => pushToCategory('宜蘭線', station));
-      }
-      const suaoLine = linesByName.get('蘇澳新-蘇澳');
-      if (suaoLine) {
-        getLinePoints(suaoLine).forEach(({ station }) => pushToCategory('宜蘭線', station));
-      }
+      mileData.lines
+        .filter(ln => ln.line === '宜蘭線' || ln.line === '蘇澳新-蘇澳')
+        .forEach(ln => (ln.stations || []).forEach(s => pushToLine('宜蘭線', s.station)));
     }
 
-    // 若有未在 mile.json 對應到的車站，歸入「其他」
-    const others = [];
+    // 若有未歸類的停靠站（如資料尚未載入完畢或支線站點），放入「其他」
     activeStopStations.forEach(st => {
-      if (!assignedStations.has(st)) {
-        assignedStations.add(st);
-        others.push(st);
-      }
+      if (!addedStations.has(st)) pushToLine('其他', st);
     });
 
-    stationCategories = STATION_CATEGORY_ORDER
-      .map(name => ({ name, stations: catMap.get(name) || [] }))
-      .filter(c => c.stations.length > 0);
-    if (others.length > 0) {
-      stationCategories.push({ name: '其他', stations: others });
-    }
+    allStationNames = [];
+    stationGroups.forEach(list => list.forEach(st => allStationNames.push(st)));
 
-    allStationNames = stationCategories.flatMap(c => c.stations);
+    if (!stationGroups.has(activePickerLine) || stationGroups.get(activePickerLine).length === 0) {
+      const firstNonEmpty = Array.from(stationGroups.entries()).find(([, list]) => list.length > 0);
+      if (firstNonEmpty) activePickerLine = firstNonEmpty[0];
+    }
     if (activePickerField) renderStationPicker();
 
     renderFilterChips();
@@ -1277,117 +1263,6 @@
       if (inp && btn) btn.classList.toggle('is-visible', inp.value.trim().length > 0);
     });
   }
-  // ================= 分類選站面板 =================
-  function openStationPicker(fieldId) {
-    activePickerField = fieldId;
-    const picker = document.getElementById('station-picker');
-    const titleText = document.getElementById('picker-title-text');
-    if (titleText) {
-      titleText.textContent = fieldId === 'from-station' ? '選擇出發站' : '選擇抵達站';
-    }
-    renderStationPicker();
-    if (picker) picker.classList.add('is-open');
-  }
-
-  function closeStationPicker() {
-    activePickerField = null;
-    const picker = document.getElementById('station-picker');
-    if (picker) picker.classList.remove('is-open');
-  }
-
-  function setPickerCategory(catName) {
-    activePickerCategory = catName;
-    renderStationPicker();
-  }
-
-  function selectPickerStation(stationName) {
-    if (!activePickerField) return;
-    const inp = document.getElementById(activePickerField);
-    if (inp) inp.value = stationName;
-    updateClearButtons();
-    closeStationPicker();
-    renderTrains();
-  }
-
-  function onStationInput(fieldId) {
-    if (activePickerField !== fieldId) openStationPicker(fieldId);
-    else renderStationPicker();
-    onFilterInput();
-  }
-
-  function renderStationPicker() {
-    const tabsEl = document.getElementById('picker-tabs');
-    const bodyEl = document.getElementById('picker-body');
-    if (!tabsEl || !bodyEl) return;
-
-    const inp = activePickerField ? document.getElementById(activePickerField) : null;
-    const rawQuery = inp ? inp.value.trim() : '';
-    const normQuery = normStation(rawQuery);
-    const isExactMatch = normQuery && allStationNames.includes(normQuery);
-    const filterKeyword = (normQuery && !isExactMatch) ? normQuery : '';
-
-    if (activePickerCategory !== '全部' && !stationCategories.some(c => c.name === activePickerCategory)) {
-      activePickerCategory = '全部';
-    }
-
-    // 頁籤列（搜尋時暫時隱藏，讓搜尋結果直接跨路線呈現）
-    if (filterKeyword) {
-      tabsEl.style.display = 'none';
-    } else {
-      tabsEl.style.display = 'flex';
-      const tabNames = ['全部', ...stationCategories.map(c => c.name)];
-      tabsEl.innerHTML = tabNames.map(name => {
-        const on = activePickerCategory === name;
-        return `<button type="button" class="picker-tab${on ? ' active' : ''}" role="tab" aria-selected="${on}" onclick="setPickerCategory('${esc(name)}')">${esc(name)}</button>`;
-      }).join('');
-    }
-
-    // 篩選要顯示的分類與車站
-    const visibleCats = stationCategories
-      .filter(cat => filterKeyword || activePickerCategory === '全部' || cat.name === activePickerCategory)
-      .map(cat => ({
-        name: cat.name,
-        stations: filterKeyword
-          ? cat.stations.filter(st => st.includes(filterKeyword))
-          : cat.stations
-      }))
-      .filter(cat => cat.stations.length > 0);
-
-    if (stationCategories.length === 0) {
-      bodyEl.innerHTML = '<div class="picker-empty">車站資料載入中…</div>';
-      return;
-    }
-
-    if (visibleCats.length === 0) {
-      bodyEl.innerHTML = `<div class="picker-empty">找不到符合「${esc(rawQuery)}」的優惠停靠站</div>`;
-      return;
-    }
-
-    bodyEl.innerHTML = visibleCats.map(cat => `
-      <div class="picker-section">
-        <div class="picker-section-title">
-          <span>${esc(cat.name)}</span>
-          <span class="picker-section-count">(${cat.stations.length})</span>
-        </div>
-        <div class="picker-station-grid">
-          ${cat.stations.map(st => {
-            const isCur = normQuery === st;
-            return `<button type="button" class="picker-station-btn${isCur ? ' is-current' : ''}" onclick="selectPickerStation('${esc(st)}')">${esc(st)}</button>`;
-          }).join('')}
-        </div>
-      </div>
-    `).join('');
-  }
-
-  // 點擊選站區域外時自動收合
-  document.addEventListener('pointerdown', (e) => {
-    if (!activePickerField) return;
-    const routeGroup = document.querySelector('.filter-group-route');
-    if (routeGroup && !routeGroup.contains(e.target)) {
-      closeStationPicker();
-    }
-  });
-
   function onFilterInput() {
     updateClearButtons();
     clearTimeout(filterTimer);
@@ -1397,7 +1272,10 @@
     const inp = document.getElementById(id);
     if (inp) { inp.value = ''; inp.focus(); }
     updateClearButtons();
-    if (activePickerField === id) renderStationPicker();
+    if (id === 'from-station' || id === 'to-station') {
+      activePickerField = id;
+      renderStationPicker();
+    }
     renderTrains();
   }
   function swapStations() {
@@ -1407,6 +1285,132 @@
     updateClearButtons();
     renderTrains();
   }
+
+  // ================= 分類車站選擇面板 =================
+  function openStationPicker(fieldId) {
+    activePickerField = fieldId;
+    const inp = document.getElementById(fieldId);
+    const val = normStation(inp ? inp.value : '');
+    if (val && stationToLine.has(val)) {
+      activePickerLine = stationToLine.get(val);
+    }
+    const picker = document.getElementById('station-picker');
+    if (picker) picker.classList.add('is-open');
+    renderStationPicker();
+  }
+
+  function closeStationPicker() {
+    activePickerField = null;
+    const picker = document.getElementById('station-picker');
+    if (picker) picker.classList.remove('is-open');
+  }
+
+  function selectPickerLine(lineName) {
+    activePickerLine = lineName;
+    renderStationPicker();
+  }
+
+  function pickStation(stationName) {
+    if (!activePickerField) return;
+    const inp = document.getElementById(activePickerField);
+    if (inp) inp.value = stationName;
+    updateClearButtons();
+    closeStationPicker();
+    renderTrains();
+  }
+
+  function onStationInput(fieldId) {
+    activePickerField = fieldId;
+    const picker = document.getElementById('station-picker');
+    if (picker && !picker.classList.contains('is-open')) picker.classList.add('is-open');
+    renderStationPicker();
+    onFilterInput();
+  }
+
+  function onStationKeydown(e, fieldId) {
+    if (e.isComposing) return;
+    if (e.key === 'Enter') {
+      const inp = document.getElementById(fieldId);
+      const q = normStation(inp ? inp.value : '');
+      if (q) {
+        const match = allStationNames.find(s => s === q) || allStationNames.find(s => s.includes(q));
+        if (match) {
+          e.preventDefault();
+          activePickerField = fieldId;
+          pickStation(match);
+        }
+      }
+    }
+  }
+
+  function renderStationPicker() {
+    if (!activePickerField) return;
+    const titleEl = document.getElementById('station-picker-title');
+    const tabsEl = document.getElementById('station-line-tabs');
+    const gridEl = document.getElementById('station-options-grid');
+    const inp = document.getElementById(activePickerField);
+    const rawVal = inp ? inp.value.trim() : '';
+    const normVal = normStation(rawVal);
+
+    const fieldLabel = activePickerField === 'from-station' ? '選擇出發站' : '選擇抵達站';
+    const isExactStation = normVal && stationToLine.has(normVal);
+    const isSearching = Boolean(normVal) && !isExactStation;
+
+    titleEl.innerHTML = `${fieldLabel}<span class="station-picker-sub">${isSearching ? `搜尋「${esc(rawVal)}」` : `共 ${allStationNames.length} 個停靠站`}</span>`;
+
+    if (isSearching) {
+      tabsEl.style.display = 'none';
+      gridEl.classList.add('is-search-mode');
+      const matches = allStationNames.filter(st => st.includes(normVal));
+      if (matches.length === 0) {
+        gridEl.innerHTML = '<div class="station-picker-empty">找不到符合的優惠車次停靠站</div>';
+      } else {
+        gridEl.innerHTML = matches.map(st => {
+          const ln = stationToLine.get(st) || '';
+          return `<button type="button" class="station-option-btn" onclick="pickStation('${esc(st)}')">` +
+            `<span>${esc(st)}</span>${ln ? `<span class="station-option-line">${esc(ln)}</span>` : ''}` +
+          `</button>`;
+        }).join('');
+      }
+      return;
+    }
+
+    tabsEl.style.display = 'flex';
+    gridEl.classList.remove('is-search-mode');
+
+    const availableLines = Array.from(stationGroups.entries()).filter(([, list]) => list.length > 0);
+    if (availableLines.length === 0) {
+      tabsEl.innerHTML = '';
+      gridEl.innerHTML = '<div class="station-picker-empty">車站資料載入中…</div>';
+      return;
+    }
+
+    if (!availableLines.some(([ln]) => ln === activePickerLine)) {
+      activePickerLine = availableLines[0][0];
+    }
+
+    tabsEl.innerHTML = availableLines.map(([ln, list]) => {
+      const on = ln === activePickerLine;
+      return `<button type="button" role="tab" aria-selected="${on}" class="station-line-tab${on ? ' active' : ''}" onclick="selectPickerLine('${esc(ln)}')">` +
+        `<span>${esc(ln)}</span><span class="tab-count">${list.length}</span>` +
+      `</button>`;
+    }).join('');
+
+    const stations = stationGroups.get(activePickerLine) || [];
+    gridEl.innerHTML = stations.map(st => {
+      const selected = normVal === st;
+      return `<button type="button" class="station-option-btn${selected ? ' is-selected' : ''}" onclick="pickStation('${esc(st)}')">${esc(st)}</button>`;
+    }).join('');
+  }
+
+  // 點擊選單外自動關閉
+  document.addEventListener('pointerdown', (e) => {
+    if (!activePickerField) return;
+    const routeGroup = document.getElementById('route-filter-group');
+    if (routeGroup && !routeGroup.contains(e.target)) {
+      closeStationPicker();
+    }
+  }, { passive: true });
 
   // 手機端停靠站手風琴（參照範例檔 toggleStops 動畫）
   function toggleStops(wrapperId, btn) {
@@ -1428,18 +1432,6 @@
         if (input) { e.preventDefault(); input.focus(); input.select(); }
       }
       return;
-    }
-    if (e.key === 'Enter' && activePickerField) {
-      const inp = document.getElementById(activePickerField);
-      const q = inp ? normStation(inp.value.trim()) : '';
-      if (q) {
-        const matches = allStationNames.filter(st => st.includes(q));
-        if (matches.length === 1) {
-          e.preventDefault();
-          selectPickerStation(matches[0]);
-          return;
-        }
-      }
     }
     if (e.key === 'Escape') {
       if (activePickerField) {
@@ -1674,4 +1666,4 @@
   })();
 </script>
 </body>
-</html>
+</html>w
