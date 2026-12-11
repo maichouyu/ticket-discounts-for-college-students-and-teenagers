@@ -891,10 +891,7 @@
       timetableData.trains.forEach(t => ttMap.set(String(t.train_no).trim(), t));
     }
 
-    const stationSet = new Set();
-    if (mileData && Array.isArray(mileData.lines)) {
-      mileData.lines.forEach(ln => (ln.stations || []).forEach(s => stationSet.add(normStation(s.station))));
-    }
+    const activeStopStations = new Set();
 
     mergedTrains = [];
     if (discountData && Array.isArray(discountData.trains)) {
@@ -902,13 +899,24 @@
         const no = String(dt.train_no).trim();
         const tt = ttMap.get(no) || null;
         const stops = tt && Array.isArray(tt.stops) ? tt.stops : [];
-        stops.forEach(s => stationSet.add(normStation(s.station)));
+        const origin = normStation(dt.origin || (tt && tt.origin) || '');
+        const destination = normStation(dt.destination || (tt && tt.destination) || '');
+
+        if (stops.length > 0) {
+          stops.forEach(s => {
+            const st = normStation(s.station);
+            if (st) activeStopStations.add(st);
+          });
+        } else {
+          if (origin) activeStopStations.add(origin);
+          if (destination) activeStopStations.add(destination);
+        }
 
         mergedTrains.push({
           train_no: no,
           train_type: formatTrainType(dt.train_type || (tt && tt.train_type) || ''),
-          origin: normStation(dt.origin || (tt && tt.origin) || ''),
-          destination: normStation(dt.destination || (tt && tt.destination) || ''),
+          origin,
+          destination,
           discounts: dt.discounts || {},
           line: tt ? tt.line : 0,
           direction: tt ? tt.direction : null,
@@ -918,7 +926,28 @@
       });
     }
 
-    allStationNames = Array.from(stationSet).filter(Boolean);
+    // 僅列出優惠車次實際有停靠的車站，並依照 mile.json 的路線地理順序排列
+    const orderedStations = [];
+    const addedStations = new Set();
+    if (mileData && Array.isArray(mileData.lines)) {
+      mileData.lines.forEach(ln => {
+        (ln.stations || []).forEach(s => {
+          const st = normStation(s.station);
+          if (st && activeStopStations.has(st) && !addedStations.has(st)) {
+            addedStations.add(st);
+            orderedStations.push(st);
+          }
+        });
+      });
+    }
+    activeStopStations.forEach(st => {
+      if (!addedStations.has(st)) {
+        addedStations.add(st);
+        orderedStations.push(st);
+      }
+    });
+
+    allStationNames = orderedStations;
     const dl = document.getElementById('station-datalist');
     if (dl) dl.innerHTML = allStationNames.map(s => `<option value="${esc(s)}"></option>`).join('');
 
