@@ -1398,24 +1398,7 @@
 
   function onStationInput(fieldId) {
     activePickerField = fieldId;
-    const inp = document.getElementById(fieldId);
-    const raw = inp ? inp.value.trim() : '';
     const picker = document.getElementById('station-picker');
-
-    // 輸入完整車站代碼（如 0920）時，自動定位並帶入對應站名（如 八堵）
-    if (raw && stationCodeToName.has(raw)) {
-      const mappedName = stationCodeToName.get(raw);
-      inp.value = mappedName;
-      if (stationToLine.has(mappedName)) {
-        activePickerLine = stationToLine.get(mappedName);
-      }
-      updateClearButtons();
-      if (picker && !picker.classList.contains('is-open')) picker.classList.add('is-open');
-      renderStationPicker();
-      renderTrains();
-      return;
-    }
-
     if (picker && !picker.classList.contains('is-open')) picker.classList.add('is-open');
     renderStationPicker();
     onFilterInput();
@@ -1448,10 +1431,11 @@
     const gridEl = document.getElementById('station-options-grid');
     const inp = document.getElementById(activePickerField);
     const rawVal = inp ? inp.value.trim() : '';
+    const normRaw = normStation(rawVal);
     const normVal = resolveStationInput(rawVal);
 
     const fieldLabel = activePickerField === 'from-station' ? '選擇出發站' : '選擇抵達站';
-    const isExactStation = normVal && stationToLine.has(normVal);
+    const isExactStation = Boolean(normRaw) && stationToLine.has(normRaw);
     const isSearching = Boolean(rawVal) && !isExactStation;
 
     titleEl.innerHTML = `${fieldLabel}<span class="station-picker-sub">${isSearching ? `搜尋「${esc(rawVal)}」` : `共 ${allStationNames.length} 個停靠站`}</span>`;
