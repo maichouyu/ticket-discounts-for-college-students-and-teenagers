@@ -633,15 +633,15 @@
     <section class="filter-panel">
       <div class="filter-bar">
         <div class="filter-group filter-group-route" id="route-filter-group">
-          <span class="filter-label">起迄站查詢（按 / 快速輸入，點擊可依路線選站）：</span>
+          <span class="filter-label">起迄站查詢（按 / 快速輸入，點擊可依路線選站，也可手動輸入站名或車站代碼）：</span>
           <div class="route-inputs">
             <div class="search-input-wrap">
-              <input type="text" id="from-station" class="search-input" autocomplete="off" placeholder="出發站（如：臺北、1000）" onfocus="openStationPicker('from-station')" onclick="openStationPicker('from-station')" oninput="onStationInput('from-station')" onkeydown="onStationKeydown(event, 'from-station')">
+              <input type="text" id="from-station" class="search-input" autocomplete="off" placeholder="出發站" onfocus="openStationPicker('from-station')" onclick="openStationPicker('from-station')" oninput="onStationInput('from-station')" onkeydown="onStationKeydown(event, 'from-station')">
               <button type="button" id="clear-from" class="search-clear-btn" onclick="clearField('from-station')" aria-label="清除出發站">✕</button>
             </div>
             <button type="button" class="swap-btn" onclick="swapStations()" title="起迄站互換" aria-label="起迄站互換">⇄</button>
             <div class="search-input-wrap">
-              <input type="text" id="to-station" class="search-input" autocomplete="off" placeholder="抵達站（如：高雄、4400）" onfocus="openStationPicker('to-station')" onclick="openStationPicker('to-station')" oninput="onStationInput('to-station')" onkeydown="onStationKeydown(event, 'to-station')">
+              <input type="text" id="to-station" class="search-input" autocomplete="off" placeholder="抵達站" onfocus="openStationPicker('to-station')" onclick="openStationPicker('to-station')" oninput="onStationInput('to-station')" onkeydown="onStationKeydown(event, 'to-station')">
               <button type="button" id="clear-to" class="search-clear-btn" onclick="clearField('to-station')" aria-label="清除抵達站">✕</button>
             </div>
           </div>
@@ -1259,7 +1259,7 @@
   function renderFilterChips() {
     // 星期 Chips（單選＋摺疊打勾）
     const wkWrap = document.getElementById('weekday-chips');
-    const dayOptions = ['全部', ...WEEKDAYS];
+    const dayOptions = [...WEEKDAYS];
     wkWrap.innerHTML = dayOptions.map(d => {
       const on = selectedDay === d;
       return `<button type="button" class="chip-btn chip-accent chip-collapsible${on ? ' active' : ''}" aria-pressed="${on}" onclick="setWeekday('${d}')">` +
@@ -1437,7 +1437,6 @@
     const fieldLabel = activePickerField === 'from-station' ? '選擇出發站' : '選擇抵達站';
     const isExactStation = Boolean(normRaw) && stationToLine.has(normRaw);
     const isSearching = Boolean(rawVal) && !isExactStation;
-
     titleEl.innerHTML = `${fieldLabel}<span class="station-picker-sub">${isSearching ? `搜尋「${esc(rawVal)}」` : `共 ${allStationNames.length} 個停靠站`}</span>`;
 
     if (isSearching) {
@@ -1584,34 +1583,14 @@
       if (selectedTypes.size > 0 && !selectedTypes.has(tr.train_type)) continue;
 
       const isDmu = isDmuTrain(tr.train_type);
-      let activeDiscount = null;
-      let hasDmu97 = false;
-
-      if (selectedDay === '全部') {
-        const candidates = [];
-        WEEKDAYS.forEach((d, idx) => {
-          const disc = tr.discounts[d];
-          if (!disc) return;
-          if (selectedDiscount !== 'ALL' && disc !== selectedDiscount) return;
-          const tdxKey = TDX_DAY_KEYS[idx];
-          if (tr.service_day && tdxKey in tr.service_day && !tr.service_day[tdxKey]) return;
-          const dmu97 = isDmu && MON_TO_THU.includes(d);
-          candidates.push({ disc, dmu97, effMult: (dmu97 ? 0.97 : 1) * discountRank(disc) });
-        });
-        if (candidates.length === 0) continue;
-        candidates.sort((a, b) => a.effMult - b.effMult);
-        activeDiscount = candidates[0].disc;
-        hasDmu97 = candidates[0].dmu97;
-      } else {
-        activeDiscount = tr.discounts[selectedDay] || null;
-        if (!activeDiscount) continue;
-        if (selectedDiscount !== 'ALL' && activeDiscount !== selectedDiscount) continue;
-        const dayIdx = WEEKDAYS.indexOf(selectedDay);
-        const tdxKey = TDX_DAY_KEYS[dayIdx];
-        if (tr.service_day && tdxKey in tr.service_day && !tr.service_day[tdxKey]) continue;
-        // 僅週一～週四柴自強享 97 折；週五～週日不乘 0.97
-        hasDmu97 = isDmu && MON_TO_THU.includes(selectedDay);
-      }
+      const activeDiscount = tr.discounts[selectedDay] || null;
+      if (!activeDiscount) continue;
+      if (selectedDiscount !== 'ALL' && activeDiscount !== selectedDiscount) continue;
+      const dayIdx = WEEKDAYS.indexOf(selectedDay);
+      const tdxKey = TDX_DAY_KEYS[dayIdx];
+      if (tr.service_day && tdxKey in tr.service_day && !tr.service_day[tdxKey]) continue;
+      // 僅週一～週四柴自強享 97 折；週五～週日不乘 0.97
+      const hasDmu97 = isDmu && MON_TO_THU.includes(selectedDay);
 
       let fromIdx = -1, toIdx = -1;
       if (tr.stops.length > 0) {
@@ -1753,7 +1732,7 @@
           <div class="train-info-sidebar">
             <div class="train-head-row">
               <div class="train-no" style="color:${color};">${esc(tr.train_no)} 次</div>
-              <span class="discount-pill ${dCls}">${selectedDay === '全部' ? '最低 ' : ''}${esc(activeDiscount)}</span>
+              <span class="discount-pill ${dCls}">${esc(activeDiscount)}</span>
             </div>
             <div class="badge-group">
               <span class="train-type-badge" style="background:${color};">${esc(tr.train_type)}</span>
