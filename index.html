@@ -636,12 +636,12 @@
           <span class="filter-label">起迄站查詢（按 / 快速輸入，點擊可依路線選站）：</span>
           <div class="route-inputs">
             <div class="search-input-wrap">
-              <input type="text" id="from-station" class="search-input" autocomplete="off" placeholder="出發站（如：臺北）" onfocus="openStationPicker('from-station')" onclick="openStationPicker('from-station')" oninput="onStationInput('from-station')" onkeydown="onStationKeydown(event, 'from-station')">
+              <input type="text" id="from-station" class="search-input" autocomplete="off" placeholder="出發站（如：臺北、1000）" onfocus="openStationPicker('from-station')" onclick="openStationPicker('from-station')" oninput="onStationInput('from-station')" onkeydown="onStationKeydown(event, 'from-station')">
               <button type="button" id="clear-from" class="search-clear-btn" onclick="clearField('from-station')" aria-label="清除出發站">✕</button>
             </div>
             <button type="button" class="swap-btn" onclick="swapStations()" title="起迄站互換" aria-label="起迄站互換">⇄</button>
             <div class="search-input-wrap">
-              <input type="text" id="to-station" class="search-input" autocomplete="off" placeholder="抵達站（如：高雄）" onfocus="openStationPicker('to-station')" onclick="openStationPicker('to-station')" oninput="onStationInput('to-station')" onkeydown="onStationKeydown(event, 'to-station')">
+              <input type="text" id="to-station" class="search-input" autocomplete="off" placeholder="抵達站（如：高雄、4400）" onfocus="openStationPicker('to-station')" onclick="openStationPicker('to-station')" oninput="onStationInput('to-station')" onkeydown="onStationKeydown(event, 'to-station')">
               <button type="button" id="clear-to" class="search-clear-btn" onclick="clearField('to-station')" aria-label="清除抵達站">✕</button>
             </div>
           </div>
@@ -773,6 +773,33 @@
   let stationToLine = new Map();
   let activePickerField = null;
   let activePickerLine = STATION_LINE_ORDER[0];
+  const STATION_META_FILE = 'stations.json';
+  let stationCodeToName = new Map();
+  let stationNameToCode = new Map();
+
+  function loadStationCodeMap(rawJson) {
+    stationCodeToName = new Map();
+    stationNameToCode = new Map();
+    const list = Array.isArray(rawJson)
+      ? rawJson
+      : (rawJson && (rawJson.stations || rawJson.Stations) ? (rawJson.stations || rawJson.Stations) : (rawJson && rawJson.stationCode ? [rawJson] : []));
+    list.forEach(item => {
+      if (!item || typeof item !== 'object') return;
+      const code = String(item.stationCode ?? item.StationID ?? item.code ?? '').trim();
+      const name = normStation(item.stationName || item.name || (item.StationName && item.StationName.Zh_tw) || '');
+      if (code && name) {
+        stationCodeToName.set(code, name);
+        if (!stationNameToCode.has(name)) stationNameToCode.set(name, code);
+      }
+    });
+  }
+
+  function resolveStationInput(rawVal) {
+    const trimmed = String(rawVal || '').trim();
+    if (!trimmed) return '';
+    if (stationCodeToName.has(trimmed)) return stationCodeToName.get(trimmed);
+    return normStation(trimmed);
+  }
 
   const todayJs = new Date().getDay();
   const TODAY_WEEKDAY = WEEKDAYS[todayJs === 0 ? 6 : todayJs - 1];
@@ -1218,6 +1245,12 @@
         failedFiles.push(name);
       }
     }));
+    try {
+      const stRes = await fetch('./' + encodeURIComponent(STATION_META_FILE), { cache: 'no-cache' });
+      if (stRes.ok) loadStationCodeMap(await stRes.json());
+    } catch (_) {
+      // stations.json 為選用檔案，未提供時仍可正常依站名查詢
+    }
     fetchCompleted = true;
     rebuildMergedData();
   }
@@ -1334,7 +1367,7 @@
   function openStationPicker(fieldId) {
     activePickerField = fieldId;
     const inp = document.getElementById(fieldId);
-    const val = normStation(inp ? inp.value : '');
+    const val = resolveStationInput(inp ? inp.value : '');
     if (val && stationToLine.has(val)) {
       activePickerLine = stationToLine.get(val);
     }
@@ -1365,7 +1398,24 @@
 
   function onStationInput(fieldId) {
     activePickerField = fieldId;
+    const inp = document.getElementById(fieldId);
+    const raw = inp ? inp.value.trim() : '';
     const picker = document.getElementById('station-picker');
+
+    // 輸入完整車站代碼（如 0920）時，自動定位並帶入對應站名（如 八堵）
+    if (raw && stationCodeToName.has(raw)) {
+      const mappedName = stationCodeToName.get(raw);
+      inp.value = mappedName;
+      if (stationToLine.has(mappedName)) {
+        activePickerLine = stationToLine.get(mappedName);
+      }
+      updateClearButtons();
+      if (picker && !picker.classList.contains('is-open')) picker.classList.add('is-open');
+      renderStationPicker();
+      renderTrains();
+      return;
+    }
+
     if (picker && !picker.classList.contains('is-open')) picker.classList.add('is-open');
     renderStationPicker();
     onFilterInput();
@@ -1375,9 +1425,13 @@
     if (e.isComposing) return;
     if (e.key === 'Enter') {
       const inp = document.getElementById(fieldId);
-      const q = normStation(inp ? inp.value : '');
+      const raw = inp ? inp.value.trim() : '';
+      const q = resolveStationInput(raw);
       if (q) {
-        const match = allStationNames.find(s => s === q) || allStationNames.find(s => s.includes(q));
+        const match =
+          allStationNames.find(s => s === q) ||
+          allStationNames.find(s => (stationNameToCode.get(s) || '').startsWith(raw)) ||
+          allStationNames.find(s => s.includes(q));
         if (match) {
           e.preventDefault();
           activePickerField = fieldId;
@@ -1394,25 +1448,40 @@
     const gridEl = document.getElementById('station-options-grid');
     const inp = document.getElementById(activePickerField);
     const rawVal = inp ? inp.value.trim() : '';
-    const normVal = normStation(rawVal);
+    const normVal = resolveStationInput(rawVal);
 
     const fieldLabel = activePickerField === 'from-station' ? '選擇出發站' : '選擇抵達站';
     const isExactStation = normVal && stationToLine.has(normVal);
-    const isSearching = Boolean(normVal) && !isExactStation;
+    const isSearching = Boolean(rawVal) && !isExactStation;
 
     titleEl.innerHTML = `${fieldLabel}<span class="station-picker-sub">${isSearching ? `搜尋「${esc(rawVal)}」` : `共 ${allStationNames.length} 個停靠站`}</span>`;
 
     if (isSearching) {
       tabsEl.style.display = 'none';
       gridEl.classList.add('is-search-mode');
-      const matches = allStationNames.filter(st => st.includes(normVal));
+      const isCodeQuery = /^[0-9]+$/.test(rawVal);
+      const matches = allStationNames
+        .filter(st => {
+          const code = stationNameToCode.get(st) || '';
+          return st.includes(normVal) || (code && code.includes(rawVal));
+        })
+        .sort((a, b) => {
+          if (!isCodeQuery) return 0;
+          const ca = stationNameToCode.get(a) || '';
+          const cb = stationNameToCode.get(b) || '';
+          const pa = ca.startsWith(rawVal) ? 0 : 1;
+          const pb = cb.startsWith(rawVal) ? 0 : 1;
+          return pa - pb || ca.localeCompare(cb);
+        });
       if (matches.length === 0) {
         gridEl.innerHTML = '<div class="station-picker-empty">找不到符合的優惠車次停靠站</div>';
       } else {
         gridEl.innerHTML = matches.map(st => {
           const ln = stationToLine.get(st) || '';
+          const code = stationNameToCode.get(st) || '';
+          const tag = code ? `${code}${ln ? '・' + ln : ''}` : ln;
           return `<button type="button" class="station-option-btn" onclick="pickStation('${esc(st)}')">` +
-            `<span>${esc(st)}</span>${ln ? `<span class="station-option-line">${esc(ln)}</span>` : ''}` +
+            `<span>${esc(st)}</span>${tag ? `<span class="station-option-line">${esc(tag)}</span>` : ''}` +
           `</button>`;
         }).join('');
       }
@@ -1520,8 +1589,8 @@
       return;
     }
 
-    const fromVal = normStation(document.getElementById('from-station').value);
-    const toVal = normStation(document.getElementById('to-station').value);
+    const fromVal = resolveStationInput(document.getElementById('from-station').value);
+    const toVal = resolveStationInput(document.getElementById('to-station').value);
     const trainQuery = document.getElementById('train-search').value.trim();
     const hasPair = !!(fromVal && toVal && fromVal !== toVal);
 
