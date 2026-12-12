@@ -1000,29 +1000,18 @@
     return ans == null ? null : Math.round(ans * 10) / 10;
   }
 
-  function computeBillableKm(fromSt, toSt, train) {
+    function computeBillableKm(fromSt, toSt, train) {
     const f = normStation(fromSt), t = normStation(toSt);
     if (!f || !t || f === t) return null;
 
-    const crossMain =
-      (stationZones.northOfZhunan.has(f) && stationZones.southOfChanghua.has(t)) ||
-      (stationZones.southOfChanghua.has(f) && stationZones.northOfZhunan.has(t));
-
-    // 南部（彰化含以南）↔ 北部（竹南含以北），起迄皆未落在山海線之間，一律以山線里程計價
-    if (crossMain) {
-      const mountainKm = shortestPathKm(f, t, new Set(['coast', 'chengzhui']));
-      if (mountainKm != null) {
-        return { km: mountainKm, ruleNote: '' };
-      }
-    }
-
-    // 起站或迄站落在山海線之間（或同側區間），按該班次實際行駛路線里程計價
-    if (train && train.stops && train.stops.length >= 2) {
+    // 1. 優先依該班次實際停靠站順序逐段累加營業里程（東線、南迴線、海線、山線皆依實際路徑計價）
+    if (train && Array.isArray(train.stops) && train.stops.length >= 2) {
       const idx1 = train.stops.findIndex(s => normStation(s.station) === f);
       const idx2 = train.stops.findIndex(s => normStation(s.station) === t);
       if (idx1 !== -1 && idx2 !== -1 && idx1 < idx2) {
         let sum = 0;
         let ok = true;
+        // 僅在竹南—彰化區間依列車行駛山/海線避開另一側；其餘區間取相鄰兩停靠站間最短路徑
         const block = new Set();
         if (Number(train.line) === 1) block.add('coast');
         else if (Number(train.line) === 2) block.add('mountain');
@@ -1035,9 +1024,21 @@
           if (seg == null) { ok = false; break; }
           sum += seg;
         }
-        if (ok) {
+        if (ok && sum > 0) {
           return { km: Math.round(sum * 10) / 10, ruleNote: '' };
         }
+      }
+    }
+
+    // 2. 若無停靠站明細時的備援：南部（彰化含以南）↔ 北部（竹南含以北）按西部山線計價
+    const crossMain =
+      (stationZones.northOfZhunan.has(f) && stationZones.southOfChanghua.has(t)) ||
+      (stationZones.southOfChanghua.has(f) && stationZones.northOfZhunan.has(t));
+
+    if (crossMain) {
+      const mountainKm = shortestPathKm(f, t, new Set(['coast', 'chengzhui']));
+      if (mountainKm != null) {
+        return { km: mountainKm, ruleNote: '' };
       }
     }
 
